@@ -125,6 +125,20 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
           <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Venue</td>
           <td align="right" style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #0f172a;">${booking.venueName}</td>
         </tr>
+        ${!isCustomPackage ? `
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Package Price</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #0f172a;">${formatCurrency(booking.packagePrice !== undefined ? booking.packagePrice : (booking.subtotal !== undefined ? booking.subtotal : booking.totalPrice))}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Add-ons Price</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #0f172a;">${formatCurrency(booking.addonsPrice !== undefined ? booking.addonsPrice : 0)}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Tax (${(booking.taxRate !== undefined ? booking.taxRate : 0).toFixed(2)}%)</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #0f172a;">${formatCurrency(booking.tax !== undefined ? booking.tax : 0)}</td>
+        </tr>
+        ` : ''}
         <tr>
           <td style="padding: 10px 0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #64748b; letter-spacing: 0.5px;">Total Amount</td>
           <td align="right" style="padding: 10px 0; font-size: 14px; font-weight: 800; color: #ff007f;">${isCustomPackage ? 'Custom Quote' : formatCurrency(booking.totalPrice)}</td>

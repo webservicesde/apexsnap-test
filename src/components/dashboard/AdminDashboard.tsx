@@ -2702,25 +2702,39 @@ export default function AdminDashboard() {
                               </td>
                               <td className="py-4 px-2 text-right font-semibold text-zinc-900 align-top">1</td>
                               <td className="py-4 px-2 text-right text-zinc-700 font-mono align-top">
-                                {formatCurrency(subtotal - bk.addOns.reduce((sum, a) => sum + a.price, 0))}
+                                {formatCurrency(bk.packagePrice !== undefined ? bk.packagePrice : (subtotal - bk.addOns.reduce((sum, a) => sum + a.price, 0)))}
                               </td>
                               <td className="py-4 px-2 text-right font-bold text-zinc-955 font-mono align-top">
-                                {formatCurrency(subtotal - bk.addOns.reduce((sum, a) => sum + a.price, 0))} T
+                                {formatCurrency(bk.packagePrice !== undefined ? bk.packagePrice : (subtotal - bk.addOns.reduce((sum, a) => sum + a.price, 0)))} T
                               </td>
                             </tr>
                             
                             {/* Addons if present */}
-                            {bk.addOns.map((addon) => (
-                              <tr key={addon.id} className="border-t border-zinc-100">
+                            {bk.addonsPrice !== undefined ? (
+                              <tr className="border-t border-zinc-100">
                                 <td className="py-4 px-2 text-zinc-855 align-top">
-                                  <span className="font-bold text-zinc-955 block">{addon.name}</span>
-                                  <span className="block text-[10px] text-zinc-400 mt-0.5">Upgrade option addon</span>
+                                  <span className="font-bold text-zinc-955 block">Upgrade Add-ons</span>
+                                  <span className="block text-[10px] text-zinc-400 mt-0.5">
+                                    {bk.addOns.map(a => a.name).join(', ') || 'Selected options'}
+                                  </span>
                                 </td>
                                 <td className="py-4 px-2 text-right font-semibold text-zinc-900 align-top">1</td>
-                                <td className="py-4 px-2 text-right text-zinc-700 font-mono align-top">{formatCurrency(addon.price)}</td>
-                                <td className="py-4 px-2 text-right font-bold text-zinc-955 font-mono align-top">{formatCurrency(addon.price)} T</td>
+                                <td className="py-4 px-2 text-right text-zinc-700 font-mono align-top">{formatCurrency(bk.addonsPrice)}</td>
+                                <td className="py-4 px-2 text-right font-bold text-zinc-955 font-mono align-top">{formatCurrency(bk.addonsPrice)} T</td>
                               </tr>
-                            ))}
+                            ) : (
+                              bk.addOns.map((addon) => (
+                                <tr key={addon.id} className="border-t border-zinc-100">
+                                  <td className="py-4 px-2 text-zinc-855 align-top">
+                                    <span className="font-bold text-zinc-955 block">{addon.name}</span>
+                                    <span className="block text-[10px] text-zinc-400 mt-0.5">Upgrade option addon</span>
+                                  </td>
+                                  <td className="py-4 px-2 text-right font-semibold text-zinc-900 align-top">1</td>
+                                  <td className="py-4 px-2 text-right text-zinc-700 font-mono align-top">{formatCurrency(addon.price)}</td>
+                                  <td className="py-4 px-2 text-right font-bold text-zinc-955 font-mono align-top">{formatCurrency(addon.price)} T</td>
+                                </tr>
+                              ))
+                            )}
                           </tbody>
                         </table>
                       </div>
