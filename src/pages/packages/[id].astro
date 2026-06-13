@@ -1,0 +1,435 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/shared/Navbar.astro';
+import Footer from '../../components/shared/Footer.astro';
+import { dbAPI } from '../../lib/db';
+import { formatCurrency } from '../../lib/utils';
+import { BadgeCheck, Sparkles, ChevronLeft, Calendar } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const packages = (await dbAPI.getPackages()).filter(p => p.isActive);
+  const customPackages = [
+    {
+      id: 'glam-ai-booth',
+      name: 'AI Generative Booth',
+      tagline: 'Next-Gen AI & Vogue Celebrity Filters',
+      description: 'Get the iconic flawless skin-smoothing filter or let guests transform into custom character trading cards instantly.',
+      price: 0,
+      priceDisplay: 'Custom Quote',
+      features: [
+        'Professional DSLR camera',
+        'Unlimited sessions',
+        'Custom-designed 4x6 prints',
+        'Skin-softening filter',
+        'Generative AI Trading Card designs',
+        'Digital sharing',
+        'Personal online gallery',
+        'Plain white, black or green backdrop',
+        'Professional on-site attendant(s)'
+      ],
+      image: '/images/ai_trading_card.png',
+      link: '/contact?service=glam-ai',
+      buttonText: 'Get a Quote',
+      isCustom: true
+    },
+    {
+      id: 'corporate-events',
+      name: 'Corporate Events',
+      tagline: 'Customized packages for brand activations',
+      description: 'Customized package based on event requirements. High volume throughput, custom green-screen, corporate branding/logos, and comprehensive analytics.',
+      price: 0,
+      priceDisplay: 'Custom Quote',
+      features: [
+        'Customized package based on event requirements',
+        'Proposal prepared after consultation',
+        'High volume throughput & guest flow control',
+        'Custom green-screen & AI background replacement',
+        'Corporate branding, logos & custom wraps',
+        'Data capture & instant sharing analytics'
+      ],
+      image: '/images/corporate_booth.png',
+      link: '/contact?service=corporate',
+      buttonText: 'Get a Quote',
+      isCustom: true
+    },
+    {
+      id: 'roaming-booth',
+      name: 'Roaming Booth',
+      tagline: 'Mobile handheld photo experience',
+      description: 'An attendant walks around your event capturing photos, GIFs, and Boomerangs. Photos delivered instantly. Suitable for weddings and corporate gatherings.',
+      price: 0,
+      priceDisplay: 'Custom Quote',
+      features: [
+        'Mobile photographer service',
+        'Photos, GIFs & Boomerangs delivered instantly',
+        'Suitable for weddings and corporate gatherings',
+        'Perfect for cocktail hours and large spaces',
+        'Digital-only sharing via SMS & Email',
+        'On-site roaming attendant'
+      ],
+      image: '/images/ai_trading_card.png',
+      link: '/contact?service=roaming',
+      buttonText: 'Get a Quote',
+      isCustom: true
+    }
+  ];
+
+  const allPackages = [
+    ...packages.map(p => ({
+      ...p,
+      priceDisplay: `$${p.price}`,
+      link: `/booking?package=${p.id}`,
+      buttonText: 'Book Now',
+      isCustom: false
+    })),
+    ...customPackages
+  ];
+
+  return allPackages.map(pkg => ({
+    params: { id: pkg.id },
+    props: { pkg }
+  }));
+}
+
+const { pkg } = Astro.props;
+
+const packageDetailsMeta: Record<string, { processText: string; clientResponsibilities: string[] }> = {
+  'digital-booth': {
+    processText: "Enjoy a seamless photo booth experience! We'll have your booth set up and ready well before your guests arrive. A chosen adult will receive easy-to-follow operating instructions, and our team will remain on standby for immediate remote assistance or on-site troubleshooting to keep the fun going without a hitch.",
+    clientResponsibilities: [
+      'Provide reliable WI-FI access at the venue location',
+      'Minimum 8 x 8 ft Dedicated Space for setup',
+      'Standard 110v, 15 amp, 3-prong power supply access point within 20 feet',
+      'Provide Coordinator Contact Details for setup and coordination',
+      'Allow 1 Hr. Setup time and 30 min dismantling time (included in service)'
+    ]
+  },
+  'premium-booth': {
+    processText: "Our premium photo booth ensures every moment is captured beautifully with a professional DSLR camera, delivering stunning, high-resolution photos that are clear, vibrant, and ready to be cherished keepsakes. We guarantee a seamless experience with professional on-site attendant(s) who will ensure smooth operation and happily assist your guests. We'll have your photo booth set up and ready well before your guests arrive, so the fun can start right on time!",
+    clientResponsibilities: [
+      'Provide reliable WI-FI access at the venue location',
+      'Minimum 8 x 8 ft Dedicated Space for setup',
+      'Standard 110v, 15 amp, 3-prong power supply access point within 20 feet',
+      'Provide Coordinator Contact Details for setup and coordination',
+      'Allow 1 Hr. Setup time and 30 min dismantling time (included in service)'
+    ]
+  },
+  '360-booth': {
+    processText: "Our 360 video booth creates an engaging, immersive video experience by employing a rotating camera setup that captures a sweeping panoramic view of the subjects and their environment. We guarantee a seamless experience with professional on-site attendant(s) who will ensure smooth operation and happily assist your guests. We'll have your photo booth set up and ready well before your guests arrive, so the fun can start right on time!",
+    clientResponsibilities: [
+      'Provide reliable WI-FI access at the venue location',
+      'Minimum 10 x 10 ft Dedicated Space for setup',
+      'Standard 110v, 15 amp, 3-prong power supply access point within 20 feet',
+      'Provide Coordinator Contact Details for setup and coordination',
+      'Allow 1 Hr. Setup time and 30 min dismantling time (included in service)'
+    ]
+  },
+  'glam-ai-booth': {
+    processText: "Get the iconic flawless skin-smoothing filter or let guests transform into custom character trading cards instantly. Powered by professional DSLR clarity and high-volume media generation, this is the ultimate red-carpet glamour experience.",
+    clientResponsibilities: [
+      'Provide reliable WI-FI access at the venue location',
+      'Minimum 8 x 8 ft Dedicated Space for setup',
+      'Standard 110v, 15 amp, 3-prong power supply access point within 20 feet',
+      'Provide Coordinator Contact Details for setup and coordination',
+      'Allow 1.5 Hr. Setup time and 45 min dismantling time (included in service)'
+    ]
+  },
+  'corporate-events': {
+    processText: "High-volume guest flow and tailored brand activations. Features custom branding, analytical tracking of shares, email/data capture, and corporate design features.",
+    clientResponsibilities: [
+      'Provide stable high-speed WI-FI connection',
+      'Minimum 10 x 10 ft Dedicated Space for setup',
+      'Dedicated power supply access point within 20 feet',
+      'Direct contact coordinator details for setup logistics',
+      'Allow 2 Hr. Setup time and 1 Hr. dismantling time'
+    ]
+  },
+  'roaming-booth': {
+    processText: "A mobile photo experience where an attendant moves around your venue capturing photos, GIFs, and Boomerangs, delivering them instantly to guest phones via SMS and email. Ideal for cocktail hours and large crowded events.",
+    clientResponsibilities: [
+      'Provide reliable WI-FI access at the venue location',
+      'Safe storage spot for equipment case during the event',
+      'Coordinator contact details'
+    ]
+  }
+};
+
+const meta = packageDetailsMeta[pkg.id] || {
+  processText: pkg.description,
+  clientResponsibilities: [
+    'Provide WI-FI connection',
+    'Dedicated Space for setup',
+    'Power supply access point',
+    'Provide Contact Details'
+  ]
+};
+---
+
+<Layout 
+  title={`${pkg.name} | Apex Snaps Premium Rentals`} 
+  description={pkg.description}
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans min-h-screen">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute bottom-[10%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pb-24 relative z-10 max-w-6xl mx-auto px-4 md:px-8 pt-8 md:pt-16">
+      
+      <!-- Back to Packages link -->
+      <a 
+        href="/packages" 
+        class="inline-flex items-center gap-2 text-zinc-400 hover:text-white text-xs font-bold uppercase tracking-wider transition-colors duration-300 mb-8 md:mb-12 group"
+      >
+        <ChevronLeft class="w-4 h-4 transition-transform group-hover:-translate-x-1" />
+        Back to All Packages
+      </a>
+
+      <!-- Split Hero Section -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-16">
+        
+        {/* Left Column: Details & CTA */}
+        <div class="lg:col-span-7 flex flex-col justify-start">
+          <span class="text-xs font-black uppercase tracking-widest text-[#ff007f] mb-2.5 block">
+            {pkg.tagline}
+          </span>
+          <h1 class="text-3xl md:text-5xl font-black text-white uppercase tracking-tight font-display mb-4 leading-tight">
+            {pkg.name}
+          </h1>
+          <p class="text-zinc-400 text-sm md:text-base leading-relaxed mb-6 font-medium max-w-xl">
+            {pkg.description}
+          </p>
+
+          <div class="h-[1px] bg-white/5 w-full mb-6"></div>
+
+          {/* Pricing Box */}
+          <div class="mb-8 flex items-baseline gap-4">
+            <div>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-zinc-500 block mb-1">
+                {pkg.isCustom ? 'Quote Type' : 'Package Pricing'}
+              </span>
+              {pkg.isCustom ? (
+                <span class="text-3xl font-black text-white font-display uppercase">{pkg.priceDisplay}</span>
+              ) : (
+                <span class="text-4xl font-black text-[#ff007f] font-mono leading-none text-glow-pink">
+                  {pkg.priceDisplay}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <!-- Large CTA Button -->
+          <a 
+            href={pkg.link}
+            class="inline-flex items-center justify-center gap-2.5 px-10 py-4 text-sm font-black uppercase tracking-widest text-white bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-xl transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_0_35px_rgba(255,0,127,0.35)] shadow-[0_0_20px_rgba(255,0,127,0.2)]"
+          >
+            <Calendar class="w-4 h-4" />
+            <span>{pkg.buttonText}</span>
+          </a>
+        </div>
+
+        {/* Right Column: Visual Frame */}
+        <div class="lg:col-span-5 relative w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-square rounded-3xl overflow-hidden border border-white/10 bg-zinc-950/50 shadow-2xl group shrink-0">
+          {pkg.image.endsWith('.mp4') || pkg.image.endsWith('.mov') ? (
+            <video 
+              src={pkg.image} 
+              autoplay 
+              loop 
+              muted 
+              playsinline 
+              class="w-full h-full object-cover filter brightness-[0.9] hover:brightness-100 transition-all duration-700 hover:scale-[1.01]" 
+            />
+          ) : (
+            <img 
+              src={pkg.image} 
+              alt={pkg.name} 
+              class="w-full h-full object-cover filter brightness-[0.9] hover:brightness-100 transition-all duration-700 hover:scale-[1.01]" 
+            />
+          )}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#08080C]/40 via-transparent to-transparent pointer-events-none"></div>
+        </div>
+
+      </section>
+
+      <div class="h-[1px] bg-white/5 w-full mb-16"></div>
+
+      <!-- Features Section -->
+      <section class="mb-16">
+        <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-wider font-display mb-8">
+          What's Included in {pkg.name}
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
+          {pkg.features.map((feat) => (
+            <div class="flex items-start gap-3.5 p-4 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-white/10 transition-all duration-300">
+              <span class="w-5 h-5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/20 flex items-center justify-center text-[#ff007f] font-bold text-xs select-none shrink-0 mt-0.5">
+                ✓
+              </span>
+              <span class="text-xs md:text-sm text-zinc-300 font-medium leading-relaxed">{feat}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <div class="h-[1px] bg-white/5 w-full mb-16"></div>
+
+      <!-- Process and Responsibilities Grid -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start mb-16">
+        <!-- Left: Process -->
+        <div class="lg:col-span-6 flex flex-col justify-start">
+          <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-wider font-display mb-6">
+            Our Simple Process
+          </h2>
+          <div class="p-6 rounded-2xl bg-white/[0.02] border border-white/5 font-medium leading-relaxed text-zinc-300 text-xs md:text-sm shadow-sm">
+            <p class="mb-4">
+              {meta.processText}
+            </p>
+            <div class="flex flex-col gap-3.5 mt-6 border-t border-white/5 pt-6">
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#ff007f]/15 border border-[#ff007f]/30 flex items-center justify-center text-[#ff007f] font-black text-xs shrink-0 select-none">1</span>
+                <div>
+                  <h4 class="font-bold text-white uppercase text-[10px] tracking-wider mb-0.5 font-display">Book Date</h4>
+                  <p class="text-[11px] text-zinc-400">Fill in details and lock in your date. No immediate payment is mandatory.</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#7c3aed]/15 border border-[#7c3aed]/30 flex items-center justify-center text-[#7c3aed] font-black text-xs shrink-0 select-none">2</span>
+                <div>
+                  <h4 class="font-bold text-white uppercase text-[10px] tracking-wider mb-0.5 font-display">Custom Template</h4>
+                  <p class="text-[11px] text-zinc-400">Choose and coordinate your print graphic design overlays and custom templates.</p>
+                </div>
+              </div>
+              <div class="flex gap-3">
+                <span class="w-6 h-6 rounded-full bg-[#007aff]/15 border border-[#007aff]/30 flex items-center justify-center text-[#007aff] font-black text-xs shrink-0 select-none">3</span>
+                <div>
+                  <h4 class="font-bold text-white uppercase text-[10px] tracking-wider mb-0.5 font-display">Smile, Snap & Share</h4>
+                  <p class="text-[11px] text-zinc-400">We set up and attend your event. Guests get unlimited prints and instant sharing.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Client Responsibilities -->
+        <div class="lg:col-span-6 flex flex-col justify-start">
+          <h2 class="text-xl md:text-2xl font-black text-white uppercase tracking-wider font-display mb-6">
+            Client Responsibilities
+          </h2>
+          <div class="p-6 rounded-2xl bg-[#0F121D]/30 border border-white/5 flex flex-col gap-5 shadow-sm">
+            <p class="text-zinc-400 text-xs md:text-sm font-medium leading-relaxed">
+              To ensure a seamless activation, the client is requested to prepare the following setup requirements prior to our team's arrival:
+            </p>
+            <ul class="flex flex-col gap-4 text-xs text-zinc-300 font-medium">
+              {meta.clientResponsibilities.map((resp) => (
+                <li class="flex items-start gap-3">
+                  <span class="w-2 h-2 rounded-full bg-[#7c3aed] mt-1.5 shrink-0"></span>
+                  <span class="leading-relaxed">{resp}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <div class="h-[1px] bg-white/5 w-full mb-16"></div>
+
+      <!-- Booking Process & Payment policy card -->
+      <section class="mb-16">
+        <div class="relative rounded-3xl overflow-hidden p-6 md:p-10 border border-[#ff007f]/30 shadow-[0_0_30px_rgba(255,0,127,0.08)] bg-gradient-to-br from-[#120713]/80 via-[#0B0813]/80 to-[#08080C]/80 accent-dark-card">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-[#ff007f]/5 rounded-full blur-3xl pointer-events-none"></div>
+          
+          <h3 class="text-xl md:text-2xl font-black text-white uppercase tracking-wider font-display mb-4">
+            Booking & Reservation Process
+          </h3>
+          <p class="text-zinc-400 text-xs md:text-sm font-medium leading-relaxed mb-6 max-w-2xl">
+            We offer maximum flexibility to lock in our services for your special date. Review our policy process below:
+          </p>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-zinc-300 font-medium leading-relaxed mb-6 border-t border-white/5 pt-6">
+            <div>
+              <span class="text-[#ff007f] font-bold uppercase tracking-wider text-[10px] block mb-1 font-display">Step 1: Contract</span>
+              <p>Review and sign the digital rental agreement during reservation. No immediate payment is required to save your spot.</p>
+            </div>
+            <div>
+              <span class="text-[#ff007f] font-bold uppercase tracking-wider text-[10px] block mb-1 font-display">Step 2: Deposit</span>
+              <p>A 50% deposit secures and locks in your date. The deposit is fully refundable if cancelled at least 7 days before the event.</p>
+            </div>
+            <div>
+              <span class="text-[#ff007f] font-bold uppercase tracking-wider text-[10px] block mb-1 font-display">Step 3: Pay Balance</span>
+              <p>The remaining balance is requested to be paid prior to the event setup and start time.</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-[#ff007f]/5 border border-[#ff007f]/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#ff007f]/10 border border-[#ff007f]/20 flex items-center justify-center text-[#ff007f] font-bold shrink-0">
+                ★
+              </div>
+              <div class="text-left">
+                <span class="font-bold text-white uppercase text-[10px] tracking-wider block font-display">Important Booking Note</span>
+                <p class="text-xs text-zinc-350 mt-0.5 font-semibold">No payment is mandatory for booking and reservation. Reserve your date today, risk-free!</p>
+              </div>
+            </div>
+            <a 
+              href={pkg.link}
+              class="px-6 py-2.5 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,127,0.3)] shadow-[0_0_12px_rgba(255,0,127,0.15)] whitespace-nowrap"
+            >
+              Reserve Now
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div class="h-[1px] bg-white/5 w-full mb-16"></div>
+
+      <!-- Trust Indicator -->
+      <section class="bg-[#0F121D]/30 border border-white/5 rounded-3xl p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="pointer-events-none absolute -top-12 -left-12 w-32 h-32 rounded-full bg-blue-600/5 blur-2xl"></div>
+        <div class="pointer-events-none absolute -bottom-12 -right-12 w-32 h-32 rounded-full bg-pink-600/5 blur-2xl"></div>
+        
+        <div class="flex flex-col gap-1.5 text-center md:text-left">
+          <h3 class="font-black text-base text-white uppercase tracking-wider font-display">Need customizations or custom branding?</h3>
+          <p class="text-xs text-zinc-400 font-medium leading-relaxed max-w-xl">
+            We offer bespoke activations, custom backdrops, physical brand wraps, and white-label digital experiences tailored to match your specific requirements.
+          </p>
+        </div>
+        <a 
+          href="/contact" 
+          class="px-6 py-3 border border-white/10 hover:border-[#ff007f] bg-white/[0.02] hover:bg-white/[0.04] text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-300 shrink-0"
+        >
+          Contact Our Team
+        </a>
+      </section>
+
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+.accent-dark-card,
+.dark-theme .accent-dark-card {
+  background: linear-gradient(135deg, #180c1d 0%, #0c0816 50%, #050508 100%) !important;
+  border-color: rgba(255, 0, 127, 0.4) !important;
+}
+.dark-theme .accent-dark-card h3 {
+  color: #ffffff !important;
+}
+.dark-theme .accent-dark-card p,
+.dark-theme .accent-dark-card .text-zinc-300,
+.dark-theme .accent-dark-card div {
+  color: #e4e4e7 !important; /* zinc-200 */
+}
+.dark-theme .accent-dark-card .text-zinc-400 {
+  color: #a1a1aa !important; /* zinc-400 */
+}
+.dark-theme .accent-dark-card .text-zinc-350 {
+  color: #bcbcbf !important; /* zinc-350 */
+}
+.dark-theme .accent-dark-card .border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+</style>

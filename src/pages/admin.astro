@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdminDashboard from '../components/dashboard/AdminDashboard';
+---
+
+<Layout 
+  title="Admin Workspace | Apex Snaps Console" 
+  description="Manage bookings, approve leads, modify price specs, view schedule analytics, and post blogs in your system command center."
+>
+  <main class="w-full min-h-screen relative z-10 light-theme-override overflow-hidden">
+    <!-- React Admin Control Center -->
+    <AdminDashboard client:only="react" />
+  </main>
+</Layout>
+
+<style is:global>
+  html {
+    font-size: 14.5px !important; /* Adjust base font-size to scale down all Tailwind rem units for a sleeker, more compact CRM interface */
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BookingWizard from '../components/booking/BookingWizard';
+
+const packageId = Astro.url.searchParams.get('package') || undefined;
+---
+
+<Layout 
+  title="Reserve Event Activations | Apex Snaps Booking" 
+  description="Select dates, customize upgrades, calculate totals in real-time, and reserve your premium photo booth activation instantly."
+>
+  <main class="min-h-screen bg-[#F8F9FD] text-slate-800 flex flex-col">
+    <!-- React Booking Flow renders full wizard with custom header/footer layout -->
+    <BookingWizard client:load initialPackageId={packageId} />
+  </main>
+</Layout>

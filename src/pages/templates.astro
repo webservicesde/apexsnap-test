@@ -1,0 +1,514 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { Sparkles, ArrowRight, Eye, Layers, Calendar, ExternalLink, X } from 'lucide-react';
+
+const templates = [
+  { 
+    id: '1', 
+    name: 'Elegant Wedding Monogram', 
+    image: '/images/plt/temps (1).jpeg', 
+    type: '2x6', 
+    category: 'wedding',
+    tag: 'Wedding 2x6',
+    description: 'A clean, modern double-strip design featuring classic serif monogram styling and ample white space for a premium wedding look.'
+  },
+  { 
+    id: '2', 
+    name: 'Corporate Gala Showcase', 
+    image: '/images/plt/temps (2).jpeg', 
+    type: '4x6', 
+    category: 'corporate',
+    tag: 'Corporate 4x6',
+    description: 'Perfect for brand activation and sponsor placement, with a high-end clean layout featuring clean grid framing.'
+  },
+  { 
+    id: '3', 
+    name: 'Golden Birthday Spark', 
+    image: '/images/plt/temps (3).jpeg', 
+    type: '2x6', 
+    category: 'birthday',
+    tag: 'Birthday 2x6',
+    description: 'Vibrant neon golden elements coupled with dynamic overlay borders, ideal for milestone birthdays and celebrations.'
+  },
+  { 
+    id: '4', 
+    name: 'Graduation Cap & Ceremony', 
+    image: '/images/plt/temps (4).jpeg', 
+    type: '4x6', 
+    category: 'graduation',
+    tag: 'Graduation 4x6',
+    description: 'Designed specifically for academic achievements, displaying classic school branding options and dual frame portrait alignment.'
+  },
+  { 
+    id: '5', 
+    name: 'Holiday Celebration Sparkle', 
+    image: '/images/plt/temps (5).jpeg', 
+    type: '4x6', 
+    category: 'holiday',
+    tag: 'Holiday 4x6',
+    description: 'Festive overlay elements with custom warm lighting colors, perfect for end-of-year corporate parties or winter formals.'
+  },
+  { 
+    id: '6', 
+    name: 'Minimalist Vogue Portrait', 
+    image: '/images/plt/temps (6).jpeg', 
+    type: '2x6', 
+    category: 'wedding',
+    tag: 'Wedding 2x6',
+    description: 'High-contrast monochromatic framing matching our Vogue-style filters for a clean, editorial look.'
+  },
+  { 
+    id: '8', 
+    name: 'Cyberpunk Glow & Party', 
+    image: '/images/plt/temps (8).jpeg', 
+    type: '4x6', 
+    category: 'party',
+    tag: 'Party 4x6',
+    description: 'Vibrant purple and pink neon accents, featuring modern layout configurations for late-night dance activations.'
+  },
+  { 
+    id: '9', 
+    name: 'Vintage Film Strip Nostalgia', 
+    image: '/images/plt/temps (9).jpeg', 
+    type: '2x6', 
+    category: 'retro',
+    tag: 'Retro 2x6',
+    description: 'Classic analog Polaroid-inspired framing with retro date timestamps, perfect for vintage-themed events.'
+  },
+  { 
+    id: '10', 
+    name: 'VIP Corporate Red Carpet', 
+    image: '/images/plt/temps (10).jpeg', 
+    type: '4x6', 
+    category: 'corporate',
+    tag: 'Corporate 4x6',
+    description: 'A formal postcard layout optimized for press backdrops and logo patterns to maximize social sharing impressions.'
+  },
+  { 
+    id: '11', 
+    name: 'Sweet 16 Glitter & Sparkle', 
+    image: '/images/plt/temps (11).jpeg', 
+    type: '2x6', 
+    category: 'birthday',
+    tag: 'Birthday 2x6',
+    description: 'Chic, high-fashion styling with glamorous overlay effects tailored for teen milestones and prom celebrations.'
+  }
+];
+
+const filterOptions = [
+  { id: 'all', name: 'All Templates' },
+  { id: '2x6', name: '2x6 Strips' },
+  { id: '4x6', name: '4x6 Postcards' },
+  { id: 'wedding', name: 'Weddings' },
+  { id: 'corporate', name: 'Corporate' },
+  { id: 'birthday', name: 'Birthdays' },
+  { id: 'holiday', name: 'Holiday' },
+  { id: 'graduation', name: 'Graduation' }
+];
+---
+
+<Layout 
+  title="Custom Print Layout Templates | Apex Snaps" 
+  description="Explore our collection of customizable photo booth print layout templates. Standard 2x6 photo strips or premium 4x6 postcards designed for your branding."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans min-h-screen">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-16 pb-24 relative z-10">
+      
+      <!-- Page Header -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 text-center mb-12 gsap-reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f] mb-4">
+          <Sparkles class="w-3.5 h-3.5" /> High-Resolution Print Designs
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-4 uppercase font-display">
+          PRINT LAYOUT <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff007f] via-[#7c3aed] to-[#ff007f] bg-[size:200%] animate-text-gradient text-glow-pink font-extrabold">TEMPLATES</span>
+        </h1>
+        <p class="text-zinc-400 text-base md:text-lg max-w-2xl mx-auto font-medium leading-relaxed">
+          Every booking includes personalized customization! We tailor layouts, colors, text, and logos to perfectly align with your event theme.
+        </p>
+      </section>
+
+      <!-- Category Filter Navigation -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap justify-center gap-2 md:gap-3 mb-16 gsap-reveal">
+        {filterOptions.map((option) => (
+          <button
+            data-filter={option.id}
+            class="template-filter-btn px-5 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-wider border border-white/5 bg-zinc-900/40 text-zinc-400 hover:text-white hover:border-[#ff007f]/50 hover:shadow-[0_0_15px_rgba(255,0,127,0.1)] transition-all cursor-pointer [&.active]:bg-gradient-to-r [&.active]:from-[#ff007f] [&.active]:to-[#7c3aed] [&.active]:text-white [&.active]:border-transparent [&.active]:shadow-[0_0_20px_rgba(255,0,127,0.3)]"
+          >
+            {option.name}
+          </button>
+        ))}
+      </section>
+
+      <!-- Templates Grid -->
+      <section class="max-w-6xl mx-auto px-4 md:px-8">
+        <div id="templates-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          {templates.map((temp) => (
+            <div 
+              data-id={temp.id}
+              data-type={temp.type}
+              data-category={temp.category}
+              class="template-card group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 shadow-xl transition-all duration-300 hover:scale-[1.03] hover:border-[#ff007f]/45 flex flex-col h-full cursor-pointer"
+            >
+              <!-- Image Container -->
+              <div class="aspect-[3/4] overflow-hidden bg-black/40 flex items-center justify-center p-3 relative">
+                <img 
+                  src={temp.image} 
+                  alt={temp.name} 
+                  loading="lazy" 
+                  class="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105"
+                />
+                <!-- Label badges -->
+                <span class="absolute top-4 left-4 text-[9px] font-black uppercase tracking-wider bg-[#ff007f]/90 text-white px-2 py-0.5 rounded-full z-10 shadow-lg">
+                  {temp.tag}
+                </span>
+                
+                <!-- Hover Overlay -->
+                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                  <div class="p-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300 shadow-xl">
+                    <Eye class="w-5 h-5 text-white" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="p-4 border-t border-white/5 bg-zinc-950/20 text-center flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 class="font-bold text-white text-sm uppercase tracking-wider font-display leading-tight mb-1 group-hover:text-[#ff007f] transition-colors">
+                    {temp.name}
+                  </h3>
+                  <p class="text-zinc-500 text-[10px] uppercase font-bold tracking-widest mt-1">
+                    {temp.type === '2x6' ? 'Double Strip Layout' : 'Postcard Layout'}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Lightbox Modal -->
+      <div 
+        id="lightbox-modal" 
+        class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/95 backdrop-blur-md transition-opacity duration-300 opacity-0 px-4 py-8"
+        aria-modal="true"
+        role="dialog"
+      >
+        <!-- Close button outside -->
+        <button 
+          id="modal-close-btn" 
+          class="absolute top-4 right-4 md:top-6 md:right-6 text-zinc-400 hover:text-white p-2.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 transition-all z-[110]"
+          aria-label="Close modal"
+        >
+          <X class="w-6 h-6" />
+        </button>
+
+        <!-- Lightbox Container -->
+        <div 
+          id="modal-content-container" 
+          class="relative w-full max-w-5xl bg-zinc-950/90 border border-white/10 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row transform scale-95 transition-transform duration-300 max-h-[85vh] md:max-h-[80vh]"
+        >
+          <!-- Image Section -->
+          <div class="flex-grow bg-black/50 p-4 md:p-8 flex items-center justify-center overflow-hidden min-h-[40vh] md:min-h-0 relative">
+            <img 
+              id="modal-image" 
+              src="" 
+              alt="" 
+              class="max-w-full max-h-[45vh] md:max-h-[65vh] object-contain rounded shadow-2xl"
+            />
+          </div>
+
+          <!-- Description Section -->
+          <div class="w-full md:w-[350px] border-t md:border-t-0 md:border-l border-white/10 p-6 flex flex-col justify-between bg-zinc-900/60 backdrop-blur-md">
+            <div>
+              <span id="modal-badge" class="inline-block text-[9px] font-black uppercase tracking-wider bg-[#ff007f] text-white px-2.5 py-0.5 rounded-full mb-4">
+                Wedding 2x6
+              </span>
+              <h2 id="modal-title" class="text-xl font-black text-white uppercase tracking-tight font-display mb-2">
+                Template Title
+              </h2>
+              <div class="h-0.5 w-12 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full mb-4"></div>
+              
+              <p id="modal-description" class="text-zinc-400 text-xs leading-relaxed mb-6">
+                Template detailed description text will be dynamic.
+              </p>
+
+              <div class="space-y-3">
+                <div class="flex items-center gap-2.5 text-zinc-300 text-xs font-semibold">
+                  <Layers class="w-4 h-4 text-[#ff007f]" />
+                  <span id="modal-size-text">Size: 2" x 6" Strips</span>
+                </div>
+                <div class="flex items-center gap-2.5 text-zinc-300 text-xs font-semibold">
+                  <Calendar class="w-4 h-4 text-[#7c3aed]" />
+                  <span>Fully Customizable Styling</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/5 space-y-3">
+              <a 
+                id="modal-booking-link" 
+                href="/booking" 
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#ff1a8c] hover:to-[#8b4eff] text-white font-black uppercase tracking-wider text-xs rounded-xl shadow-[0_0_15px_rgba(255,0,127,0.25)] hover:shadow-[0_0_25px_rgba(255,0,127,0.45)] transition-all duration-300"
+              >
+                Request This Layout <ArrowRight class="w-4 h-4" />
+              </a>
+              <p class="text-center text-[9px] text-zinc-500 font-semibold uppercase tracking-wider">
+                We design custom banners to match your vision
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<!-- Filter Logic & Lightbox Modal JS -->
+<script>
+  import { gsap } from 'gsap';
+
+  // Template Data for the Client Modal details
+  const templateDetails = {
+    '1': {
+      name: 'Elegant Wedding Monogram',
+      badge: 'Wedding 2x6',
+      size: 'Size: 2" x 6" Double Strips',
+      description: 'A clean, modern double-strip design featuring classic serif monogram styling and ample white space for a premium wedding look. Ideal for glamour-focused photo booth setups.'
+    },
+    '2': {
+      name: 'Corporate Gala Showcase',
+      badge: 'Corporate 4x6',
+      size: 'Size: 4" x 6" Postcard Layout',
+      description: 'Perfect for brand activation and sponsor placement, with a high-end clean layout featuring clean grid framing. Ideal for high-profile business celebrations and branding campaigns.'
+    },
+    '3': {
+      name: 'Golden Birthday Spark',
+      badge: 'Birthday 2x6',
+      size: 'Size: 2" x 6" Double Strips',
+      description: 'Vibrant neon golden elements coupled with dynamic overlay borders, ideal for milestone birthdays and celebrations.'
+    },
+    '4': {
+      name: 'Graduation Cap & Ceremony',
+      badge: 'Graduation 4x6',
+      size: 'Size: 4" x 6" Postcard Layout',
+      description: 'Designed specifically for academic achievements, displaying classic school branding options and dual frame portrait alignment.'
+    },
+    '5': {
+      name: 'Holiday Celebration Sparkle',
+      badge: 'Holiday 4x6',
+      size: 'Size: 4" x 6" Postcard Layout',
+      description: 'Festive overlay elements with custom warm lighting colors, perfect for end-of-year corporate parties or winter formals.'
+    },
+    '6': {
+      name: 'Minimalist Vogue Portrait',
+      badge: 'Wedding 2x6',
+      size: 'Size: 2" x 6" Double Strips',
+      description: 'High-contrast monochromatic framing matching our Vogue-style filters for a clean, editorial look. Perfect for luxury black and white photos.'
+    },
+    '8': {
+      name: 'Cyberpunk Glow & Party',
+      badge: 'Party 4x6',
+      size: 'Size: 4" x 6" Postcard Layout',
+      description: 'Vibrant purple and pink neon accents, featuring modern layout configurations for late-night dance activations.'
+    },
+    '9': {
+      name: 'Vintage Film Strip Nostalgia',
+      badge: 'Retro 2x6',
+      size: 'Size: 2" x 6" Double Strips',
+      description: 'Classic analog Polaroid-inspired framing with retro date timestamps, perfect for vintage-themed events.'
+    },
+    '10': {
+      name: 'VIP Corporate Red Carpet',
+      badge: 'Corporate 4x6',
+      size: 'Size: 4" x 6" Postcard Layout',
+      description: 'A formal postcard layout optimized for press backdrops and logo patterns to maximize social sharing impressions.'
+    },
+    '11': {
+      name: 'Sweet 16 Glitter & Sparkle',
+      badge: 'Birthday 2x6',
+      size: 'Size: 2" x 6" Double Strips',
+      description: 'Chic, high-fashion styling with glamorous overlay effects tailored for teen milestones and prom celebrations.'
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // ------------------------------------------
+    // FILTER LOGIC
+    // ------------------------------------------
+    const filterButtons = document.querySelectorAll('.template-filter-btn');
+    const cards = document.querySelectorAll('.template-card') as NodeListOf<HTMLElement>;
+
+    // Set first button active if any
+    if (filterButtons.length > 0) {
+      filterButtons[0].classList.add('active');
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filterVal = btn.getAttribute('data-filter');
+
+        const toShow: HTMLElement[] = [];
+        const toHide: HTMLElement[] = [];
+
+        cards.forEach((card) => {
+          const type = card.getAttribute('data-type');
+          const category = card.getAttribute('data-category');
+
+          if (
+            filterVal === 'all' || 
+            type === filterVal || 
+            category === filterVal
+          ) {
+            toShow.push(card);
+          } else {
+            toHide.push(card);
+          }
+        });
+
+        // Animate Out Hiding Items
+        if (toHide.length > 0) {
+          gsap.to(toHide, {
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.25,
+            stagger: 0.03,
+            onComplete: () => {
+              toHide.forEach(el => el.classList.add('hidden'));
+            }
+          });
+        }
+
+        // Animate In Showing Items
+        setTimeout(() => {
+          toShow.forEach(el => el.classList.remove('hidden'));
+          
+          gsap.fromTo(toShow,
+            { scale: 0.9, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.35, stagger: 0.04 }
+          );
+        }, toHide.length > 0 ? 250 : 0);
+      });
+    });
+
+    // ------------------------------------------
+    // LIGHTBOX MODAL LOGIC
+    // ------------------------------------------
+    const modal = document.getElementById('lightbox-modal');
+    const modalCloseBtn = document.getElementById('modal-close-btn');
+    const modalContent = document.getElementById('modal-content-container');
+    const modalImage = document.getElementById('modal-image') as HTMLImageElement;
+    const modalTitle = document.getElementById('modal-title');
+    const modalBadge = document.getElementById('modal-badge');
+    const modalDesc = document.getElementById('modal-description');
+    const modalSize = document.getElementById('modal-size-text');
+    const modalBookingLink = document.getElementById('modal-booking-link') as HTMLAnchorElement;
+
+    // Open Modal function
+    const openModal = (id: string, imgSrc: string) => {
+      if (!modal || !modalImage) return;
+
+      const details = templateDetails[id as keyof typeof templateDetails];
+      if (!details) return;
+
+      // Populate details
+      modalImage.src = imgSrc;
+      modalImage.alt = details.name;
+      if (modalTitle) modalTitle.textContent = details.name;
+      if (modalBadge) {
+        modalBadge.textContent = details.badge;
+        // Adjust badge color according to type (2x6 vs 4x6)
+        if (details.badge.includes('4x6')) {
+          modalBadge.className = 'inline-block text-[9px] font-black uppercase tracking-wider bg-[#7c3aed] text-white px-2.5 py-0.5 rounded-full mb-4';
+        } else {
+          modalBadge.className = 'inline-block text-[9px] font-black uppercase tracking-wider bg-[#ff007f] text-white px-2.5 py-0.5 rounded-full mb-4';
+        }
+      }
+      if (modalDesc) modalDesc.textContent = details.description;
+      if (modalSize) modalSize.textContent = details.size;
+      
+      // Update booking link to pre-select layout or send context
+      if (modalBookingLink) {
+        modalBookingLink.href = `/booking?template=${encodeURIComponent(details.name)}`;
+      }
+
+      // Show Modal Container
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      // GSAP Animations for entry
+      gsap.to(modal, { opacity: 1, duration: 0.3 });
+      gsap.fromTo(modalContent, 
+        { scale: 0.9, y: 15 },
+        { scale: 1, y: 0, duration: 0.3, ease: 'back.out(1.2)' }
+      );
+
+      // Disable page body scroll
+      document.body.style.overflow = 'hidden';
+    };
+
+    // Close Modal function
+    const closeModal = () => {
+      if (!modal) return;
+
+      // GSAP Animations for exit
+      gsap.to(modalContent, { scale: 0.9, y: 15, duration: 0.2 });
+      gsap.to(modal, { 
+        opacity: 0, 
+        duration: 0.25, 
+        onComplete: () => {
+          modal.classList.remove('flex');
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      });
+    };
+
+    // Card click events
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        const id = card.getAttribute('data-id');
+        const img = card.querySelector('img');
+        if (id && img) {
+          openModal(id, img.src);
+        }
+      });
+    });
+
+    // Close on click close button
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener('click', closeModal);
+    }
+
+    // Close on click outside content
+    if (modal) {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeModal();
+        }
+      });
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeModal();
+      }
+    });
+
+  });
+</script>

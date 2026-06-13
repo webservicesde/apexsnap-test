@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { Heart, Sparkles, Image, CheckCircle } from 'lucide-react';
+---
+
+<Layout 
+  title="Luxury Wedding Photo Booths | Apex Snaps" 
+  description="Elevate your wedding reception with Apex Snaps. Premium studio-grade setups, Hollywood skin-smoothing filters, and customized guestbook prints."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-10 pb-24 relative z-10">
+      <!-- Hero Block -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-24">
+        <div class="flex flex-col gap-6 items-start gsap-reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f]">
+            <Heart class="w-3.5 h-3.5 fill-[#ff007f]" /> BESPOKE WEDDING DETAILS
+          </div>
+          <h1 class="text-4xl md:text-6xl font-black text-white leading-none uppercase font-display">
+            CRAFT THE SUBLIME <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff007f] via-[#7c3aed] to-[#ff007f] bg-[size:200%] animate-text-gradient text-glow-pink">
+              WEDDING RECEPTION
+            </span>
+          </h1>
+          <p class="text-zinc-400 text-base md:text-lg leading-relaxed max-w-lg font-medium">
+            Your wedding reception deserves more than a standard photobox. Our Premium DSLR and Modern Digital Booth systems blend high-end studio photography with seamless digital sharing.
+          </p>
+          <a 
+            href="/booking" 
+            class="px-8 py-4 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#e60072] hover:to-[#6d28d9] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 shadow-[0_0_30px_rgba(255,0,127,0.3)] hover:shadow-[0_0_40px_rgba(255,0,127,0.5)] scale-100 hover:scale-[1.02] transform"
+          >
+            Book a Wedding Booth
+          </a>
+        </div>
+
+        <div class="relative gsap-reveal flex justify-center">
+          <div class="glass-card rounded-3xl p-4 max-w-md w-full relative z-10 border-white/5 shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&auto=format&fit=crop" 
+              alt="Luxury Wedding Setup" 
+              class="rounded-2xl w-full object-cover grayscale brightness-90 aspect-[4/3]"
+            />
+          </div>
+          <div class="absolute -top-10 -right-6 w-72 h-72 bg-[#7c3aed]/5 rounded-full blur-[100px] z-0"></div>
+        </div>
+      </section>
+
+      <!-- Specific Features segment -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 mb-24">
+        <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4">
+          <h2 class="text-2xl md:text-4xl font-black text-white font-display uppercase">THE WEDDING SPECIFICATION</h2>
+          <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="glass-card rounded-2xl p-6 border-white/5 flex flex-col gap-3 gsap-reveal bg-white/2">
+            <div class="w-10 h-10 rounded-lg bg-[#ff007f]/10 border border-[#ff007f]/25 flex items-center justify-center text-[#ff007f]"><Sparkles class="w-5 h-5" /></div>
+            <h3 class="text-white font-bold text-base uppercase font-display">Glam skin smoothing</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed font-medium">Hollywood skin-smoothing algorithms built-in to make all guests look absolutely stellar.</p>
+          </div>
+          
+          <div class="glass-card rounded-2xl p-6 border-white/5 flex flex-col gap-3 gsap-reveal bg-white/2">
+            <div class="w-10 h-10 rounded-lg bg-[#ff007f]/10 border border-[#ff007f]/25 flex items-center justify-center text-[#ff007f]"><Heart class="w-5 h-5" /></div>
+            <h3 class="text-white font-bold text-base uppercase font-display">Custom Overlay matching</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed font-medium">We match print card margins and background colors to your floral colors, fonts, or invitations.</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border-white/5 flex flex-col gap-3 gsap-reveal bg-white/2">
+            <div class="w-10 h-10 rounded-lg bg-[#ff007f]/10 border border-[#ff007f]/25 flex items-center justify-center text-[#ff007f]"><Image class="w-5 h-5" /></div>
+            <h3 class="text-white font-bold text-base uppercase font-display">Premium Backdrops</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed font-medium">Choices of heavyweight tension fabric (Champagne Shimmer, Luxe White, Deep Velvet Midnight).</p>
+          </div>
+
+          <div class="glass-card rounded-2xl p-6 border-white/5 flex flex-col gap-3 gsap-reveal bg-white/2">
+            <div class="w-10 h-10 rounded-lg bg-[#ff007f]/10 border border-[#ff007f]/25 flex items-center justify-center text-[#ff007f]"><CheckCircle class="w-5 h-5" /></div>
+            <h3 class="text-white font-bold text-base uppercase font-display">Guestbooks</h3>
+            <p class="text-zinc-400 text-xs leading-relaxed font-medium">Custom faux-leather guestbooks compiled during the event with handwritten notes from guests next to prints.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonial reminder -->
+      <section class="max-w-4xl mx-auto px-4 md:px-8 text-center gsap-reveal">
+        <p class="text-zinc-400 italic text-lg leading-relaxed mb-6 font-medium">
+          "Our guests are still talking about the photo booth. The black and white Vogue glam filter was a massive hit. Alexander and his staff were incredibly polite and helpful."
+        </p>
+        <span class="text-white font-bold text-sm block uppercase font-display tracking-wider">- Charlotte & Oliver Sterling, Ritz wedding</span>
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>

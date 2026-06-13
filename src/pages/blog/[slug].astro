@@ -1,0 +1,76 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/shared/Navbar.astro';
+import Footer from '../../components/shared/Footer.astro';
+import { dbAPI } from '../../lib/db';
+import { formatDate } from '../../lib/utils';
+import { ArrowLeft, Calendar } from 'lucide-react';
+
+export async function getStaticPaths() {
+  const posts = await dbAPI.getBlogPosts(false); // Get all posts
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+
+<Layout 
+  title={`${post.seoTitle || post.title} | Apex Snaps`} 
+  description={post.seoDescription || post.excerpt}
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-10 pb-24 relative z-10">
+      <article class="max-w-3xl mx-auto px-4 md:px-8">
+        <!-- Back to blog -->
+        <a 
+          href="/blog" 
+          class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors mb-8 group"
+        >
+          <ArrowLeft class="w-4 h-4 group-hover:-translate-x-1 transition-transform text-[#ff007f] text-glow-pink" /> Back to Blog
+        </a>
+
+        <!-- Cover Image -->
+        <div class="aspect-[21/9] rounded-3xl overflow-hidden bg-zinc-950 mb-10 border border-white/5 shadow-2xl">
+          <img 
+            src={post.coverImage} 
+            alt={post.title} 
+            class="w-full h-full object-cover grayscale brightness-90"
+          />
+        </div>
+
+        <!-- Publication Metadata -->
+        <div class="flex items-center gap-2 text-[#ff007f] text-glow-pink text-xs font-bold uppercase tracking-wider mb-4">
+          <Calendar class="w-3.5 h-3.5" />
+          <span>Published {formatDate(post.publishedAt)}</span>
+        </div>
+
+        <!-- Title -->
+        <h1 class="text-3xl md:text-5xl font-black text-white leading-tight mb-8 uppercase font-display">
+          {post.title}
+        </h1>
+
+        <!-- Divider -->
+        <div class="h-[1px] bg-white/5 my-8"></div>
+
+        <!-- Content -->
+        <div class="text-zinc-350 text-base md:text-lg leading-relaxed space-y-6 font-medium">
+          {post.content.split('\n\n').map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>

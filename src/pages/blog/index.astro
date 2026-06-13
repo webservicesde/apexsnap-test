@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/shared/Navbar.astro';
+import Footer from '../../components/shared/Footer.astro';
+import { dbAPI } from '../../lib/db';
+import { formatDate } from '../../lib/utils';
+import { Sparkles, Calendar, ArrowRight } from 'lucide-react';
+
+const posts = await dbAPI.getBlogPosts(true);
+---
+
+<Layout 
+  title="Apex Snaps Blog | Premium Photo Booth Insights" 
+  description="Read the latest insights from Apex Snaps. Tips on wedding photo booth designs, corporate branding activations, and new AI photo technologies."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-10 pb-24 relative z-10">
+      <!-- Header -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 text-center mb-16 gsap-reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f] mb-4">
+          <Sparkles class="w-3.5 h-3.5" /> Event Design Insights
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-4 uppercase font-display">
+          THE APEX <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff007f] via-[#7c3aed] to-[#ff007f] bg-[size:200%] animate-text-gradient text-glow-pink">CHRONICLES</span>
+        </h1>
+        <p class="text-zinc-400 text-lg max-w-xl mx-auto font-medium">
+          Expert advice, production design checklists, and tech updates for luxury weddings and brand campaigns.
+        </p>
+      </section>
+
+      <!-- Blog Grid -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {posts.map((post) => (
+            <article class="glass-card rounded-2xl overflow-hidden border-white/5 flex flex-col justify-between group gsap-reveal bg-white/2">
+              <div>
+                <div class="aspect-[16/9] overflow-hidden bg-zinc-950 relative">
+                  <img 
+                    src={post.coverImage} 
+                    alt={post.title} 
+                    class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+                  />
+                </div>
+                <div class="p-6 md:p-8">
+                  <div class="flex items-center gap-2 text-[#ff007f] text-glow-pink text-xs font-bold uppercase tracking-wider mb-3">
+                    <Calendar class="w-3.5 h-3.5" />
+                    <span>{formatDate(post.publishedAt)}</span>
+                  </div>
+                  <h2 class="text-xl md:text-2xl font-black text-white group-hover:text-[#ff007f] transition-colors mb-3 uppercase font-display">
+                    {post.title}
+                  </h2>
+                  <p class="text-zinc-400 text-sm leading-relaxed mb-4 font-medium">
+                    {post.excerpt}
+                  </p>
+                </div>
+              </div>
+              
+              <div class="px-6 pb-6 md:px-8 md:pb-8">
+                <a 
+                  href={`/blog/${post.slug}`} 
+                  class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#ff007f] group-hover:text-white transition-colors"
+                >
+                  Read Article <ArrowRight class="w-4 h-4 text-[#ff007f] group-hover:translate-x-1 group-hover:text-white transition-all" />
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {posts.length === 0 && (
+          <div class="text-center py-20 text-zinc-500">
+            <p class="text-sm font-medium">No blog posts found. Log in to the Admin Dashboard to write one!</p>
+          </div>
+        )}
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>

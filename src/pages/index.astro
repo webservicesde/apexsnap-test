@@ -1,0 +1,934 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { Sparkles, ArrowRight, Star, Heart, Shield, Award, CheckCircle, Camera, Play, Zap, Info, MessageSquare, HelpCircle, Calendar, Users, Briefcase, Smile } from 'lucide-react';
+
+const categories = [
+  { name: 'Weddings', icon: '💍' },
+  { name: 'Corporate', icon: '💼' },
+  { name: 'Quinceañeras', icon: '👑' },
+  { name: 'Sweet 16s', icon: '✨' },
+  { name: 'Mitzvahs', icon: '✡️' },
+  { name: 'Private Parties', icon: '🎉' }
+];
+
+const packages = [
+  {
+    id: 'premium-booth',
+    name: 'Premium DSLR Glam Booth',
+    price: 599,
+    accent: '#ff007f', // pink
+    shadow: 'rgba(255,0,127,0.25)',
+    tagline: 'Vogue Glam & Pristine Quality Prints',
+    image: '/images/wedding_booth.png',
+    features: [
+      'High-Resolution DSLR Capture',
+      'Studio Beauty Softbox Lighting',
+      'Black & White Skin-Smoothing Glam Filter',
+      'Instant Unlimited 2x6 or 4x6 Physical Prints',
+      'Custom Layout Design & Branding',
+      'Live SMS & Email Sharing Console'
+    ]
+  },
+  {
+    id: 'three-sixty-booth',
+    name: 'Immersive 360 Video Booth',
+    price: 599,
+    accent: '#7c3aed', // purple
+    shadow: 'rgba(124,58,237,0.25)',
+    tagline: 'High-Speed Slow-Motion Video Experience',
+    image: 'https://res.cloudinary.com/didqd1ixw/video/upload/q_auto/f_auto/v1781273668/For_Subs_Riverside_dihh8a.mov',
+    features: [
+      '360-Degree Slow-Motion Video Captures',
+      'Fits 3-4 Guests on Steel Platform',
+      'Customized Intro/Outro Video Branding',
+      'Custom Audio/Soundtrack Overlays',
+      'Attendant-Guided Safe Setup',
+      'Direct Digital AirDrop & QR Code Sharing'
+    ]
+  },
+
+  {
+    id: 'digital-booth',
+    name: 'Modern Drop-Off Digital Booth',
+    price: 299,
+    accent: '#F59E0B', // orange
+    shadow: 'rgba(245,158,11,0.25)',
+    tagline: 'Drop-off iPad Booth for Social Sharing',
+    image: 'https://res.cloudinary.com/didqd1ixw/image/upload/q_auto/f_auto/v1781275325/IMG_6116_smctlt.jpg',
+    features: [
+      'All-Digital Delivery (Photos, GIFs, Boomerangs)',
+      'Compact Ring Light iPad Setup',
+      'Self-Service Easy Tap Interface',
+      'Instant SMS & Social Text Delivery',
+      'Full Online Image Gallery Access',
+      'Multi-Day Rental Options Available'
+    ]
+  }
+];
+
+const backdrops = [
+  { name: 'Luxury Gold Sequin', category: 'sequin', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?q=80&w=600&auto=format&fit=crop' },
+  { name: 'Shimmering Silver Sequin', category: 'sequin', image: 'https://images.unsplash.com/photo-1505238680356-667803448db6?q=80&w=600&auto=format&fit=crop' },
+  { name: 'Rose Gold Sequin', category: 'sequin', image: 'https://images.unsplash.com/photo-1529619768328-e37af76c6fe5?q=80&w=600&auto=format&fit=crop' },
+  { name: 'Royal Hedge Wall', category: 'floral', image: 'https://images.unsplash.com/photo-1530731141654-5961adca3c66?q=80&w=600&auto=format&fit=crop' },
+  { name: 'White Blossom Flower Wall', category: 'floral', image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?q=80&w=600&auto=format&fit=crop' },
+  { name: 'VIP Red Carpet Media Wall', category: 'tension', image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600&auto=format&fit=crop' }
+];
+
+const printTemplates = [
+  { name: 'Timeless White Wedding Monogram', style: 'Minimalist Monospace', size: '2" x 6" Photo Strip' },
+  { name: 'Modern Neon Birthday Celebration', style: 'Cyber Glow Neon', size: '4" x 6" Postcard' },
+  { name: 'Corporate Brand Signature Pattern', style: 'Clean Geometric Grid', size: '4" x 6" Postcard' },
+  { name: 'Vintage Retro Film Strip Layout', style: 'Sepia Monochrome Border', size: '2" x 6" Photo Strip' }
+];
+
+const faqs = [
+  { q: 'How long before the event does setup begin?', a: 'We always arrive 1.5 to 2 hours before your active photo booth start time to set up and calibrate the lighting. This setup period is free and not deducted from your booking hours.' },
+  { q: 'Do you charge travel fees within your service areas?', a: 'No, travel and delivery costs are fully included in all of our packages for addresses within our service zones.' },
+  { q: 'Can print layouts be customized with our wedding monogram or brand logo?', a: 'Absolutely! Our graphic designers work with you to create customized overlays, typography, and logo placements to match your event theme.' },
+  { q: 'Does the 360 Video Booth require a lot of space?', a: 'It requires a flat, solid space of at least 10ft x 10ft to accommodate the rotating camera arm safely, along with access to a standard power outlet.' }
+];
+---
+
+<Layout 
+  title="Apex Snaps | Premium Luxury Photo Booth Rentals" 
+  description="Elevate your weddings, corporate galas, and VIP events with Apex Snaps. Offering elite digital photo experiences, high-end backdrops, and custom AI templates."
+>
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-glow-pink z-0"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-glow-purple z-0"></div>
+    <div class="pointer-events-none absolute bottom-[-10%] left-[-10%] h-[800px] w-[800px] rounded-full bg-glow-blue z-0"></div>
+
+    <Navbar />
+
+    <main class="flex-grow relative z-10">
+      
+      <!-- HERO / MAIN BANNER SECTION -->
+      <section id="hero" class="theme-dark-section relative min-h-[90vh] flex items-center justify-center px-4 md:px-8 py-20 overflow-hidden">
+        <!-- Background Video -->
+        <video 
+          id="hero-background-video"
+          autoplay 
+          loop 
+          muted 
+          playsinline 
+          class="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 brightness-[0.3]"
+        >
+          <source src="/herovideo.mp4" type="video/mp4" />
+        </video>
+        
+        <!-- Dark Overlay Grid & Gradients -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-[#08080C] z-10 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-grid-pattern opacity-[0.03] pointer-events-none z-10"></div>
+        
+        <div class="max-w-6xl mx-auto w-full flex flex-col items-center justify-center text-center gap-8 relative z-20">
+          
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full backdrop-blur-md shadow-md text-[9.5px] font-semibold uppercase tracking-wider animate-bounce-slow slogan-badge">
+            <Smile class="w-3.5 h-3.5 slogan-icon-smile" />
+            <span>Smile</span>
+            <span class="text-white/20">•</span>
+            <Camera class="w-3.5 h-3.5 slogan-icon-camera" />
+            <span>Snap</span>
+            <span class="text-white/20">•</span>
+            <Heart class="w-3.5 h-3.5 slogan-icon-heart" />
+            <span>Spread the Joy</span>
+          </div>
+          
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-black tracking-tight leading-none font-display uppercase hero-main-heading">
+            <span class="inline-block hero-word opacity-0">Create</span> 
+            <span class="inline-block hero-word opacity-0">Lasting</span> 
+            <span class="inline-block hero-word opacity-0">Memories</span>
+            <br />
+            <span id="rotating-text" class="text-transparent bg-clip-text text-glow-pink inline-block opacity-100">
+              Digital Photo Booth
+            </span><span id="type-cursor" class="text-[#ff007f] text-glow-pink inline-block animate-blink font-light ml-1 -translate-y-0.5">|</span>
+          </h1>
+          <p class="text-white text-xs uppercase tracking-widest font-black -mt-4 opacity-80" style="font-size: 1.2em;">With Apex Snaps Inc.</p>
+          
+          <p class="text-zinc-400 text-sm md:text-base leading-relaxed max-w-2xl mx-auto font-medium" style="font-size: 1.2em;">
+            Want to make your next event unforgettable? A photo booth rental is the perfect way to create lasting, cherished memories that your guests will treasure. Our photo booth is ideal for any event: corporate, wedding, birthday, graduation, or special occasions!
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-2 w-full sm:w-auto">
+            <a 
+              href="/booking" 
+              class="w-full sm:w-auto text-center px-8 py-4 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#e60072] hover:to-[#6d28d9] text-white text-xs uppercase rounded-xl transition-all duration-300 glow-btn-pulsing scale-100 hover:scale-[1.02] transform font-attract"
+            >
+              Book Online Now
+            </a>
+            <a 
+              href="/packages" 
+              class="w-full sm:w-auto text-center px-8 py-4 border border-[#7c3aed]/50 hover:border-[#ff007f] bg-white hover:bg-slate-50 text-slate-800 text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 shadow-sm"
+            >
+              Explore Packages
+            </a>
+          </div>
+
+          <!-- Category Pills Selector -->
+          <div class="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto mt-6 select-none">
+            {categories.map((cat) => (
+              <button 
+                type="button"
+                class="category-pill-btn px-5 py-2.5 rounded-full border border-white/8 bg-white/4 backdrop-blur-md text-xs font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:border-[#ff007f] hover:shadow-[0_0_15px_rgba(255,0,127,0.3)] transition-all duration-300 cursor-pointer flex items-center gap-2"
+              >
+                <span>{cat.icon}</span>
+                <span>{cat.name}</span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Urgency Ribbon -->
+          <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/2 border border-white/5 text-zinc-450 text-[11px] font-semibold mt-4">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            <span>Popular Summer/Fall 2026 weekends are booking fast. Zero deposit required today.</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SPONSOR LOGO BANNER (High contrast break as in screenshot) -->
+      <section class="bg-white py-8 relative z-20 overflow-hidden border-y border-zinc-200">
+        <div class="max-w-7xl mx-auto px-4 md:px-8">
+          <p class="text-center text-[9px] font-black uppercase tracking-widest text-zinc-400 mb-6">Trusted by Premier Brands & Luxury Organizations</p>
+          <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-65 grayscale contrast-125 select-none">
+            <span class="text-sm md:text-base font-black tracking-widest text-zinc-800 font-display">MARRIOTT</span>
+            <span class="text-sm md:text-base font-black tracking-widest text-zinc-800 font-display">HILTON</span>
+            <span class="text-sm md:text-base font-black tracking-widest text-zinc-800 font-display">CAPITAL ONE</span>
+            <span class="text-sm md:text-base font-black tracking-widest text-zinc-800 font-display">THE KNOT</span>
+            <span class="text-sm md:text-base font-black tracking-widest text-zinc-800 font-display">DMV WEDDINGS</span>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ACTIVATIONS GRID SECTION (Pink/Purple neon package layouts) -->
+      <section id="features" class="py-24 px-4 md:px-8 relative z-10 border-t border-white/5 bg-black/40">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center mb-16 flex flex-col items-center gap-4 gsap-reveal">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight font-display text-white uppercase">
+              SELECT YOUR ACTIVATION
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {packages.map((pkg) => (
+              <div 
+                class="glass-card rounded-3xl p-6 flex flex-col justify-between group gsap-reveal transition-all duration-300 border border-white/5 hover:scale-[1.01]"
+                style={`box-shadow: 0 4px 30px rgba(0,0,0,0.4);`}
+              >
+                <div>
+                  <div class="aspect-[16/10] rounded-2xl overflow-hidden mb-6 relative bg-zinc-950 border border-white/5">
+                    {pkg.image.endsWith('.mp4') || pkg.image.endsWith('.mov') ? (
+                      <video 
+                        src={pkg.image} 
+                        autoplay 
+                        loop 
+                        muted 
+                        playsinline 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : (
+                      <img 
+                        src={pkg.image} 
+                        alt={pkg.name} 
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    )}
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#08080C] via-transparent to-transparent"></div>
+                  </div>
+                  
+                  <div class="flex justify-between items-start mb-3 gap-2">
+                    <h3 class="text-xl md:text-22px font-black text-white font-display uppercase tracking-tight group-hover:text-white transition-colors">
+                      {pkg.name}
+                    </h3>
+                    <span class="text-xl font-black font-mono shrink-0" style={`color: ${pkg.accent};`}>
+                      ${pkg.price}
+                    </span>
+                  </div>
+                  
+                  <p class="text-zinc-400 text-xs font-semibold uppercase tracking-wider mb-6 italic">
+                    {pkg.tagline}
+                  </p>
+                  
+                  <ul class="flex flex-col gap-3.5 mb-8 text-xs text-zinc-350">
+                    {pkg.features.map((feat) => (
+                      <li class="flex items-center gap-3">
+                        <span class="w-5 h-5 rounded-full flex items-center justify-center font-black text-[10px] shrink-0 bg-white/4 border border-white/10" style={`color: ${pkg.accent};`}>✓</span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                
+                <div class="flex gap-3">
+                  <a 
+                    href={`/booking?package=${pkg.id}`} 
+                    class="flex-grow text-center py-3.5 text-white text-xs font-black uppercase tracking-wider rounded-xl transition-all duration-300 shadow-sm cursor-pointer hover:shadow-lg font-mono"
+                    style={`background-color: ${pkg.accent}; color: #ffffff !important; text-shadow: 0 1px 2px rgba(0,0,0,0.3);`}
+                  >
+                    Book Online
+                  </a>
+                  <a 
+                    href="/packages" 
+                    class="px-5 py-3.5 border border-white/8 bg-white/2 hover:bg-white/4 text-zinc-400 hover:text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-all cursor-pointer"
+                  >
+                    Details
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- BACKDROP CATALOG SECTION (With category filters) -->
+      <section class="hidden py-24 px-4 md:px-8 relative z-10 border-t border-white/5">
+        <div class="max-w-6xl mx-auto">
+          
+          <div class="text-center mb-16 flex flex-col items-center gap-4 gsap-reveal">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tight font-display text-white uppercase">
+              CHOOSE YOUR BACKDROP
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+          </div>
+
+          <!-- Filters -->
+          <div class="flex flex-wrap justify-center gap-3 mb-12 select-none" id="backdrop-filters">
+            <button type="button" data-filter="all" class="filter-btn active px-6 py-2.5 rounded-full border border-[#ff007f] bg-[#ff007f] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_0_15px_rgba(255,0,127,0.2)]">
+              All Backdrops
+            </button>
+            <button type="button" data-filter="sequin" class="filter-btn px-6 py-2.5 rounded-full border border-white/8 bg-white/4 text-zinc-400 hover:text-white hover:border-[#ff007f] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer">
+              Sequin Classics
+            </button>
+            <button type="button" data-filter="floral" class="filter-btn px-6 py-2.5 rounded-full border border-white/8 bg-white/4 text-zinc-400 hover:text-white hover:border-[#ff007f] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer">
+              Flower Walls
+            </button>
+            <button type="button" data-filter="tension" class="filter-btn px-6 py-2.5 rounded-full border border-white/8 bg-white/4 text-zinc-400 hover:text-white hover:border-[#ff007f] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer">
+              Tension Fabric
+            </button>
+          </div>
+
+          <!-- Grid of vertical cards -->
+          <div class="grid grid-cols-2 md:grid-cols-3 gap-6" id="backdrop-grid">
+            {backdrops.map((bd) => (
+              <div 
+                class="backdrop-card theme-dark-section group rounded-2xl overflow-hidden border border-white/5 bg-white/2 relative aspect-[3/4] transition-all duration-500 hover:scale-[1.02] cursor-pointer"
+                data-category={bd.category}
+              >
+                <!-- Zoom image -->
+                <img 
+                  src={bd.image} 
+                  alt={bd.name} 
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 filter brightness-[0.85] group-hover:brightness-100"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/10 to-transparent"></div>
+                
+                <!-- Overlay details -->
+                <div class="absolute bottom-4 left-4 right-4 z-10 flex flex-col gap-1">
+                  <span class="text-[9px] font-black uppercase tracking-widest text-[#ff007f] block">
+                    {bd.category === 'sequin' ? 'Sequin Fabric' : bd.category === 'floral' ? 'Premium Wall' : 'Branded Wall'}
+                  </span>
+                  <h4 class="text-sm md:text-base font-black text-white font-display uppercase leading-tight">
+                    {bd.name}
+                  </h4>
+                </div>
+
+                <!-- Hover Zoom Trigger icon -->
+                <div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <div class="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-white">
+                    🔍
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- PRINT LAYOUT TEMPLATES SECTION -->
+      <section class="py-24 px-4 md:px-8 border-t border-white/5 relative z-10 bg-black/40">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4 gsap-reveal">
+            <span class="text-xs font-black uppercase tracking-widest text-[#ff007f] text-glow-pink">Personalized Designs</span>
+            <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight font-display uppercase animate-pulse-slow">
+              Custom Print Layouts
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+            <p class="text-zinc-400 text-sm leading-relaxed mt-2">
+              Every package includes a custom-designed print template matching your event theme, colors, and branding perfectly. Here are a few of our popular templates.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 gsap-reveal">
+            {[
+              { id: '1', name: 'Elegant Wedding', image: '/images/plt/temps (1).jpeg', tag: 'Wedding 2x6' },
+              { id: '2', name: 'Corporate Gala', image: '/images/plt/temps (2).jpeg', tag: 'Corporate 4x6' },
+              { id: '3', name: 'Golden Birthday', image: '/images/plt/temps (3).jpeg', tag: 'Birthday 2x6' },
+              { id: '5', name: 'Holiday Celebration', image: '/images/plt/temps (5).jpeg', tag: 'Holiday 4x6' }
+            ].map((temp) => (
+              <div class="group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/50 shadow-lg transition-all duration-300 hover:scale-[1.03] hover:border-[#ff007f]/45 flex flex-col h-full">
+                <div class="aspect-[3/4] overflow-hidden bg-black flex items-center justify-center p-2 relative">
+                  <img src={temp.image} alt={temp.name} class="max-w-full max-h-full object-contain transition-transform duration-500 group-hover:scale-105" />
+                  <span class="absolute top-4 left-4 text-[9px] font-black uppercase tracking-wider bg-[#ff007f]/90 text-white px-2 py-0.5 rounded-full z-10">{temp.tag}</span>
+                </div>
+                <div class="p-4 border-t border-white/5 bg-zinc-950/20 text-center">
+                  <h3 class="font-bold text-white text-sm uppercase tracking-wider font-display leading-tight">{temp.name}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex justify-center mt-12 gsap-reveal">
+            <a href="/templates" class="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#ff1a8c] hover:to-[#8b4eff] text-white font-black uppercase tracking-wider text-xs rounded-xl shadow-[0_0_20px_rgba(255,0,127,0.3)] hover:shadow-[0_0_30px_rgba(255,0,127,0.5)] transition-all duration-300">
+              Explore All Templates <ArrowRight className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS SECTION -->
+      <section id="reviews" class="py-24 px-4 md:px-8 border-t border-white/5 relative z-10">
+        <div class="max-w-6xl mx-auto">
+          <div class="text-center max-w-2xl mx-auto mb-16 flex flex-col items-center gap-4 gsap-reveal">
+            <span class="text-xs font-black uppercase tracking-widest text-[#ff007f] text-glow-pink">★ ★ ★ ★ ★ Rated 5.0 in VA, MD, & DC</span>
+            <h2 class="text-4xl md:text-5xl font-black text-white tracking-tight font-display uppercase">
+              GUEST EXPERIENCES
+            </h2>
+            <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="glass-card rounded-3xl p-8 border-white/5 bg-white/2 flex flex-col justify-between gsap-reveal shadow-xl">
+              <div>
+                <div class="flex gap-1 text-[#ff007f] mb-6">
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                </div>
+                <p class="text-zinc-400 text-sm italic leading-relaxed mb-6 font-medium">
+                  "Apex Snaps made our wedding reception absolutely unforgettable! The guests couldn't stop talking about the Vogue Glam photo booth. The custom print design perfectly matched our floral theme."
+                </p>
+              </div>
+              <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                <div class="w-10 h-10 rounded-full bg-[#ff007f]/10 flex items-center justify-center font-bold text-[#ff007f] text-sm">
+                  SM
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Sarah & Marcus</h4>
+                  <p class="text-[9px] text-zinc-500 font-bold uppercase tracking-wider">Wedding Reception • Washington, DC</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="glass-card rounded-3xl p-8 border-white/5 bg-white/2 flex flex-col justify-between gsap-reveal shadow-xl">
+              <div>
+                <div class="flex gap-1 text-[#ff007f] mb-6">
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                </div>
+                <p class="text-zinc-400 text-sm italic leading-relaxed mb-6 font-medium">
+                  "We hired the 360 Video Booth for our annual Capital One gala. The digital sharing was instantaneous and the lead capture metrics were incredibly helpful. Extremely professional attendants!"
+                </p>
+              </div>
+              <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                <div class="w-10 h-10 rounded-full bg-[#7c3aed]/10 flex items-center justify-center font-bold text-[#7c3aed] text-sm">
+                  CO
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Capital One Event Team</h4>
+                  <p class="text-[9px] text-zinc-500 font-bold uppercase tracking-wider">Corporate Gala • McLean, VA</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="glass-card rounded-3xl p-8 border-white/5 bg-white/2 flex flex-col justify-between gsap-reveal shadow-xl">
+              <div>
+                <div class="flex gap-1 text-[#ff007f] mb-6">
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                  <Star class="w-4 h-4 fill-current" />
+                </div>
+                <p class="text-zinc-400 text-sm italic leading-relaxed mb-6 font-medium">
+                  "The AI Trading Cards were mind-blowing at our graduation party! Everyone walked away with a custom holographic card of themselves. It was the highlight of the night. Highly recommend!"
+                </p>
+              </div>
+              <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+                <div class="w-10 h-10 rounded-full bg-[#0052FF]/10 flex items-center justify-center font-bold text-[#0052FF] text-sm">
+                  JT
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-white">Jessica T.</h4>
+                  <p class="text-[9px] text-zinc-500 font-bold uppercase tracking-wider">Private Party • Bethesda, MD</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AREAS WE SERVE SECTION -->
+      <section class="py-24 px-4 md:px-8 border-t border-white/5 relative z-10">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+          
+          <!-- Left Content: Location Lists with Tabs -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6 text-left gsap-reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-[10px] font-black uppercase tracking-wider text-[#ff007f] shadow-[0_0_10px_rgba(255,0,127,0.1)]">
+              <Sparkles class="w-3.5 h-3.5" /> Direct Venue Delivery Coverage
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight font-display uppercase">
+              AREAS WE SERVE
+            </h2>
+            
+            <p class="text-zinc-400 text-sm leading-relaxed max-w-xl font-medium">
+              We deliver our luxury photo booths, 360 platforms, and custom AI photo activations directly to your venue, hotel, or private residence. Explore our primary service zones below.
+            </p>
+
+            <!-- State Tabs -->
+            <div class="flex flex-wrap gap-2.5 mt-2" id="service-tabs">
+              <button 
+                type="button" 
+                data-state="va" 
+                class="service-tab-btn active px-5 py-2.5 rounded-xl border border-[#ff007f] bg-[#ff007f] text-white text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer shadow-[0_0_15px_rgba(255,0,127,0.2)]"
+              >
+                Virginia
+              </button>
+              <button 
+                type="button" 
+                data-state="md" 
+                class="service-tab-btn px-5 py-2.5 rounded-xl border border-white/8 bg-white/2 text-zinc-400 hover:text-white hover:border-[#ff007f] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer"
+              >
+                Maryland
+              </button>
+              <button 
+                type="button" 
+                data-state="dc" 
+                class="service-tab-btn px-5 py-2.5 rounded-xl border border-white/8 bg-white/2 text-zinc-400 hover:text-white hover:border-[#ff007f] text-xs font-bold uppercase tracking-wider transition-all duration-300 cursor-pointer"
+              >
+                District of Columbia
+              </button>
+            </div>
+
+            <!-- Locations Grid -->
+            <div class="w-full mt-4 bg-white/1 border border-white/5 rounded-2xl p-6 min-h-[160px] relative">
+              
+              <!-- Virginia Locations -->
+              <div class="service-location-list grid grid-cols-2 sm:grid-cols-3 gap-4" id="list-va">
+                {['Arlington', 'Alexandria', 'McLean', 'Herndon', 'Reston', "Tyson's Corner", 'Vienna', 'Fairfax', 'Great Falls'].map(loc => (
+                  <div class="flex items-center gap-2 text-zinc-300 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#ff007f]"></span>
+                    <span>{loc}</span>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Maryland Locations (hidden initially) -->
+              <div class="service-location-list grid grid-cols-2 sm:grid-cols-3 gap-4 hidden" id="list-md">
+                {['Bethesda', 'Silver Spring', 'Rockville', 'Potomac', 'Chevy Chase', 'Gaithersburg', 'National Harbor'].map(loc => (
+                  <div class="flex items-center gap-2 text-zinc-300 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#7c3aed]"></span>
+                    <span>{loc}</span>
+                  </div>
+                ))}
+              </div>
+
+              <!-- DC Locations (hidden initially) -->
+              <div class="service-location-list grid grid-cols-2 sm:grid-cols-3 gap-4 hidden" id="list-dc">
+                {['Dupont Circle', 'Capitol Hill', 'Georgetown', 'Adams Morgan', 'Navy Yard', 'West End'].map(loc => (
+                  <div class="flex items-center gap-2 text-zinc-300 text-xs font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#0052FF]"></span>
+                    <span>{loc}</span>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Content: DMV Area Map Image -->
+          <div class="lg:col-span-5 flex justify-center gsap-reveal relative">
+            <div class="w-full max-w-sm aspect-square bg-white/2 border border-white/5 rounded-3xl p-3 relative flex items-center justify-center overflow-hidden shadow-2xl">
+              <img 
+                src="/dmv-area-map-1.webp" 
+                alt="VA, MD, and DC Service Coverage Map" 
+                class="w-full h-full object-cover rounded-2xl filter brightness-[0.9] hover:brightness-100 transition-all duration-500"
+              />
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION SECTION -->
+      <section class="py-24 px-4 md:px-8 border-t border-white/5 relative z-10 bg-black/20">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          
+          <!-- Left Column: FAQ Header -->
+          <div class="lg:col-span-5 flex flex-col items-start gap-6 text-left gsap-reveal">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#7c3aed]/10 border border-[#7c3aed]/25 text-[10px] font-black uppercase tracking-wider text-[#7c3aed] shadow-[0_0_10px_rgba(124,58,237,0.1)]">
+              <HelpCircle class="w-3.5 h-3.5" /> Frequently Asked Questions
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl font-black text-white leading-tight font-display uppercase">
+              Got Questions?
+            </h2>
+            
+            <p class="text-zinc-400 text-sm leading-relaxed max-w-sm font-medium">
+              Find answers to common questions about our premium photo booth rentals, setups, and activations. If you have additional inquiries, feel free to reach out to our team.
+            </p>
+
+            <a 
+              href="/contact" 
+              class="px-6 py-3.5 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#e60072] hover:to-[#6d28d9] text-white text-xs font-black uppercase tracking-widest rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(255,0,127,0.2)] hover:shadow-[0_0_30px_rgba(255,0,127,0.4)] mt-2 cursor-pointer inline-block"
+            >
+              Still Have Questions? Contact Us
+            </a>
+          </div>
+
+          <!-- Right Column: Accordions -->
+          <div class="lg:col-span-7 flex flex-col gap-4 w-full" id="faq-accordion-group">
+            {faqs.map((faq, idx) => (
+              <div class="faq-item border border-white/6 rounded-2xl bg-white/2 hover:border-[#ff007f]/45 transition-colors overflow-hidden select-none">
+                <button 
+                  type="button"
+                  class="faq-trigger w-full text-left px-6 py-5 flex items-center justify-between text-white font-bold text-sm uppercase tracking-wide cursor-pointer focus:outline-none"
+                  data-index={idx}
+                >
+                  <span>{faq.q}</span>
+                  <span class="faq-icon text-[#ff007f] text-lg font-bold font-mono transition-transform duration-300">&plus;</span>
+                </button>
+                <div class="faq-content max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                  <p class="px-6 pb-6 text-zinc-400 text-xs leading-relaxed font-medium">
+                    {faq.a}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+
+    <Footer />
+  </div>
+</Layout>
+
+<script>
+  import { gsap } from 'gsap';
+
+  // Word-by-word animation for hero main heading
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroWords = document.querySelectorAll('.hero-word');
+    if (heroWords.length > 0) {
+      gsap.fromTo(heroWords, 
+        { opacity: 0, y: 30, scale: 0.95 },
+        { 
+          opacity: 1, 
+          y: 0, 
+          scale: 1, 
+          duration: 0.8, 
+          stagger: 0.2, 
+          ease: 'back.out(1.5)',
+          delay: 0.2
+        }
+      );
+    }
+  });
+
+  // Autoplay hero background video
+  const heroVideo = document.getElementById('hero-background-video') as HTMLVideoElement;
+  if (heroVideo) {
+    heroVideo.muted = true;
+    heroVideo.play().catch(err => {
+      console.log("Hero video autoplay failed:", err);
+    });
+  }
+
+  // Rotating services typewriter text logic
+  const services = [
+    'Digital Photo Booth',
+    'Premium DSLR Booth',
+    '360 Video Booth',
+    'AI Glam Photo Booth',
+    'Corporate Events',
+    'Weddings ',
+    'School',
+    'Birthdays',
+    'Ocassions'
+  ];
+  let currentServiceIndex = 0;
+  const rotatingText = document.getElementById('rotating-text');
+  
+  function typeWriter(text, i, cb) {
+    if (rotatingText) {
+      rotatingText.innerText = text.substring(0, i + 1);
+      if (i < text.length - 1) {
+        setTimeout(() => {
+          typeWriter(text, i + 1, cb);
+        }, 50); // typing speed
+      } else {
+        setTimeout(cb, 2200); // hold duration
+      }
+    }
+  }
+  
+  function eraseText(text, i, cb) {
+    if (rotatingText) {
+      rotatingText.innerText = text.substring(0, i);
+      if (i > 0) {
+        setTimeout(() => {
+          eraseText(text, i - 1, cb);
+        }, 25); // erase speed
+      } else {
+        setTimeout(cb, 300); // brief pause before typing next
+      }
+    }
+  }
+  
+  function startTypeCycle() {
+    if (!rotatingText) return;
+    const currentText = services[currentServiceIndex];
+    typeWriter(currentText, 0, () => {
+      eraseText(currentText, currentText.length, () => {
+        currentServiceIndex = (currentServiceIndex + 1) % services.length;
+        startTypeCycle();
+      });
+    });
+  }
+
+  // Start the typewriter loop
+  startTypeCycle();
+
+  // Backdrop filtering logic
+  const filterBtns = document.querySelectorAll('#backdrop-filters .filter-btn');
+  const backdropCards = document.querySelectorAll('#backdrop-grid .backdrop-card');
+
+  if (filterBtns && backdropCards) {
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active style
+        filterBtns.forEach(b => {
+          b.classList.remove('active', 'border-[#ff007f]', 'bg-[#ff007f]', 'text-white', 'shadow-[0_0_15px_rgba(255,0,127,0.2)]');
+          b.classList.add('border-white/8', 'bg-white/4', 'text-zinc-400');
+        });
+        
+        btn.classList.add('active', 'border-[#ff007f]', 'bg-[#ff007f]', 'text-white', 'shadow-[0_0_15px_rgba(255,0,127,0.2)]');
+        btn.classList.remove('border-white/8', 'bg-white/4', 'text-zinc-400');
+
+        const filter = btn.getAttribute('data-filter');
+
+        // Show/Hide items with animation scale
+        backdropCards.forEach(card => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            (card as HTMLElement).style.display = 'block';
+            setTimeout(() => {
+              (card as HTMLElement).style.opacity = '1';
+              (card as HTMLElement).style.transform = 'scale(1)';
+            }, 10);
+          } else {
+            (card as HTMLElement).style.opacity = '0';
+            (card as HTMLElement).style.transform = 'scale(0.95)';
+            setTimeout(() => {
+              (card as HTMLElement).style.display = 'none';
+            }, 300);
+          }
+        });
+      });
+    });
+  }
+
+  // Service Areas Tabs Toggle
+  const serviceTabBtns = document.querySelectorAll('#service-tabs .service-tab-btn');
+  const serviceLists = document.querySelectorAll('.service-location-list');
+
+  if (serviceTabBtns && serviceLists) {
+    serviceTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Toggle active states on buttons
+        serviceTabBtns.forEach(b => {
+          b.classList.remove('active', 'border-[#ff007f]', 'bg-[#ff007f]', 'text-white', 'shadow-[0_0_15px_rgba(255,0,127,0.2)]');
+          b.classList.add('border-white/8', 'bg-white/2', 'text-zinc-400');
+        });
+        
+        btn.classList.add('active', 'border-[#ff007f]', 'bg-[#ff007f]', 'text-white', 'shadow-[0_0_15px_rgba(255,0,127,0.2)]');
+        btn.classList.remove('border-white/8', 'bg-white/2', 'text-zinc-400');
+
+        const state = btn.getAttribute('data-state');
+
+        // Show/Hide lists
+        serviceLists.forEach(list => {
+          if (list.id === `list-${state}`) {
+            list.classList.remove('hidden');
+          } else {
+            list.classList.add('hidden');
+          }
+        });
+      });
+    });
+  }
+
+  // FAQ Accordion logic
+  const faqTriggers = document.querySelectorAll('#faq-accordion-group .faq-trigger');
+
+  if (faqTriggers) {
+    faqTriggers.forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        if (!item) return;
+        
+        const content = item.querySelector('.faq-content') as HTMLElement;
+        const icon = item.querySelector('.faq-icon') as HTMLElement;
+        
+        if (content && icon) {
+          const isOpen = content.style.maxHeight && content.style.maxHeight !== '0px';
+          
+          // Close all FAQ items
+          document.querySelectorAll('#faq-accordion-group .faq-content').forEach(c => {
+            (c as HTMLElement).style.maxHeight = '0px';
+          });
+          document.querySelectorAll('#faq-accordion-group .faq-icon').forEach(i => {
+            (i as HTMLElement).innerHTML = '&plus;';
+            (i as HTMLElement).style.transform = 'rotate(0deg)';
+          });
+          
+          if (!isOpen) {
+            content.style.maxHeight = content.scrollHeight + 'px';
+            icon.innerHTML = '&minus;';
+            icon.style.transform = 'rotate(180deg)';
+          }
+        }
+      });
+    });
+  }
+</script>
+
+<style>
+  /* Slogan badge custom overrides to prevent global white theme replacements */
+  .slogan-badge {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  }
+
+  /* Color overrides for slogan badge icons to bypass global white overrides */
+  .slogan-icon-smile {
+    color: #fbbf24 !important;
+  }
+  .slogan-icon-camera {
+    color: #60a5fa !important;
+  }
+  .slogan-icon-heart {
+    color: #ff007f !important;
+    fill: #ff007f !important;
+  }
+
+  /* Metallic Holographic Shine Texture for Hero Words */
+  .hero-word {
+    background: linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #ffd3e8 15%,
+      #f472b6 35%,
+      #c084fc 55%,
+      #818cf8 75%,
+      #ffffff 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine-text 8s linear infinite;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+    margin-right: 0.25em;
+  }
+
+  @keyframes shine-text {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Custom anim text-gradient */
+  @keyframes textGradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .animate-text-gradient {
+    animation: textGradientMove 6s ease infinite;
+  }
+  
+  #rotating-text {
+    background-image: url('/images/pink_glitter_texture.png');
+    background-repeat: repeat;
+    background-size: 150px 150px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: glitter-shimmer 15s linear infinite;
+  }
+
+  @keyframes glitter-shimmer {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 300px 300px; }
+  }
+
+  .text-glow-pink {
+    text-shadow: 0 0 25px rgba(255, 0, 127, 0.25);
+  }
+
+  /* Pulsing glow animation for Book Now CTA */
+  .glow-btn-pulsing {
+    animation: buttonGlow 3s infinite alternate ease-in-out;
+    color: #ffffff !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25), 0 0 8px rgba(255, 255, 255, 0.3);
+  }
+
+  @keyframes buttonGlow {
+    0% {
+      box-shadow: 0 0 15px rgba(255, 0, 127, 0.45), 0 0 30px rgba(124, 58, 237, 0.25);
+    }
+    100% {
+      box-shadow: 0 0 25px rgba(255, 0, 127, 0.8), 0 0 50px rgba(124, 58, 237, 0.55);
+    }
+  }
+
+  /* Attracting display font for main CTA button */
+  .font-attract {
+    font-family: 'Syne', 'Outfit', sans-serif !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.15em !important;
+  }
+
+  /* Blinking cursor for typewriter effect */
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .animate-blink {
+    animation: blink 0.8s step-start infinite;
+  }
+</style>

@@ -1,0 +1,160 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { dbAPI } from '../lib/db';
+import { Sparkles, Image as ImageIcon } from 'lucide-react';
+
+const galleryItems = await dbAPI.getGalleryItems();
+
+const categories = [
+  { id: 'all', name: 'All Work' },
+  { id: 'wedding', name: 'Weddings' },
+  { id: 'corporate', name: 'Corporate' },
+  { id: 'party', name: 'Private VIP' },
+  { id: 'ai-cards', name: 'AI Trading Cards' }
+];
+---
+
+<Layout 
+  title="Visual Portfolio | Apex Snaps Luxury Photo Booths" 
+  description="Browse our high-end photo activations. High-contrast monochromatic Vogue filters, customized wedding print designs, and AI collectible card outputs."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-10 pb-24 relative z-10">
+      <!-- Header -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 text-center mb-12 gsap-reveal">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f] mb-4">
+          <Sparkles class="w-3.5 h-3.5" /> High-Fidelity Portfolio
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-4 uppercase font-display">
+          THE EXPERIENTIAL <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff007f] via-[#7c3aed] to-[#ff007f] bg-[size:200%] animate-text-gradient text-glow-pink">GALLERY</span>
+        </h1>
+        <p class="text-zinc-400 text-lg max-w-xl mx-auto font-medium">
+          A visual record of luxury weddings, corporate keynotes, and high-fashion activations.
+        </p>
+      </section>
+
+      <!-- Filter Buttons -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap justify-center gap-3 mb-16 gsap-reveal">
+        {categories.map((cat) => (
+          <button
+            data-category={cat.id}
+            class="gallery-filter-btn px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border border-white/5 bg-white/2 text-zinc-450 hover:text-white hover:border-[#ff007f] hover:shadow-[0_0_15px_rgba(255,0,127,0.15)] transition-all cursor-pointer [&.active]:bg-[#ff007f] [&.active]:text-white [&.active]:border-[#ff007f] [&.active]:shadow-[0_0_15px_rgba(255,0,127,0.4)]"
+          >
+            {cat.name}
+          </button>
+        ))}
+      </section>
+
+      <!-- Gallery Grid -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8">
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {galleryItems.map((item) => (
+            <div 
+              data-item-category={item.category}
+              class="gallery-item glass-card theme-dark-section rounded-2xl overflow-hidden border-white/5 group relative aspect-[4/3] flex flex-col justify-end p-6"
+            >
+              <!-- Background Image -->
+              <img 
+                src={item.imageUrl} 
+                alt={item.title} 
+                loading="lazy"
+                class="absolute inset-0 w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+              />
+              <!-- Gradient Overlay -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-80 group-hover:opacity-90 transition-opacity pointer-events-none"></div>
+
+              <!-- Content -->
+              <div class="relative z-10 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                <span class="text-[10px] px-2 py-0.5 bg-[#ff007f]/20 border border-[#ff007f]/30 rounded text-[#ff007f] font-bold uppercase tracking-wider mb-2 inline-block text-glow-pink">
+                  {item.category === 'ai-cards' ? 'AI TRADING' : item.category}
+                </span>
+                <h3 class="text-lg font-bold text-white tracking-tight leading-snug">{item.title}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {galleryItems.length === 0 && (
+          <div class="text-center py-20 text-zinc-500 flex flex-col items-center gap-3">
+            <ImageIcon class="w-12 h-12 text-zinc-600" />
+            <p class="text-sm">No items in the gallery. Log in to the Admin Dashboard to upload images.</p>
+          </div>
+        )}
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<!-- Client Filtering & GSAP Animate -->
+<script>
+  import { gsap } from 'gsap';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const buttons = document.querySelectorAll('.gallery-filter-btn');
+    const items = document.querySelectorAll('.gallery-item') as NodeListOf<HTMLElement>;
+
+    // Set first button as active
+    if (buttons.length > 0) {
+      buttons[0].classList.add('active');
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        // Toggle Active Button Styling
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const activeCat = btn.getAttribute('data-category');
+
+        // Filter logic with animations
+        const toShow: HTMLElement[] = [];
+        const toHide: HTMLElement[] = [];
+
+        items.forEach((item) => {
+          const itemCat = item.getAttribute('data-item-category');
+          if (activeCat === 'all' || itemCat === activeCat) {
+            toShow.push(item);
+          } else {
+            toHide.push(item);
+          }
+        });
+
+        // GSAP animate reveal/hide
+        if (toHide.length > 0) {
+          gsap.to(toHide, {
+            scale: 0.9,
+            opacity: 0,
+            duration: 0.3,
+            stagger: 0.05,
+            onComplete: () => {
+              toHide.forEach(el => el.classList.add('hidden'));
+            }
+          });
+        }
+
+        // Delay show to wait for hide animation
+        setTimeout(() => {
+          toShow.forEach(el => {
+            el.classList.remove('hidden');
+          });
+          
+          gsap.fromTo(toShow, 
+            { scale: 0.9, opacity: 0 },
+            { scale: 1, opacity: 1, duration: 0.4, stagger: 0.05 }
+          );
+        }, toHide.length > 0 ? 300 : 0);
+      });
+    });
+  });
+</script>

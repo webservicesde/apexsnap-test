@@ -1,0 +1,801 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { dbAPI } from '../lib/db';
+import { formatCurrency } from '../lib/utils';
+import * as Icons from 'lucide-react';
+
+const packages = (await dbAPI.getPackages()).filter(pkg => pkg.isActive);
+const settings = await dbAPI.getSettings();
+
+const getAddonDisplayPrice = (id: string, basePrice: number) => {
+  switch (id) {
+    case 'idle-time':
+      return '$50/hr';
+    case 'extra-hour':
+      return '$50–$125/hr';
+    case 'red-carpet':
+      return '$25–$50';
+    case 'special-backdrop':
+      return '$50–$500';
+    case 'props':
+      return '$25–$200';
+    case 'attendant-dropoff':
+      return '$25';
+    case 'backup-power':
+      return '$50';
+    case 'cellular-hotspot':
+      return '$35';
+    default:
+      return `$${basePrice}`;
+  }
+};
+
+const customPackages = [
+  {
+    id: 'glam-ai-booth',
+    name: 'AI Generative Booth',
+    tagline: 'Next-Gen AI & Vogue Celebrity Filters',
+    description: 'Get the iconic flawless skin-smoothing filter or let guests transform into custom character trading cards instantly.',
+    price: 'Custom Quote',
+    priceLabel: 'Pricing',
+    features: [
+      'Professional DSLR camera',
+      'Unlimited sessions',
+      'Custom-designed 4x6 prints',
+      'Skin-softening filter',
+      'Generative AI Trading Card designs',
+      'Digital sharing',
+      'Personal online gallery',
+      'Plain white, black or green backdrop',
+      'Professional on-site attendant(s)'
+    ],
+    image: '/images/ai_trading_card.png',
+    link: '/packages/glam-ai-booth',
+    buttonText: 'View Details',
+    isCustom: true,
+    isPopular: false
+  },
+  {
+    id: 'corporate-events',
+    name: 'Corporate Events',
+    tagline: 'Customized packages for brand activations',
+    description: 'Customized package based on event requirements. High volume throughput, custom green-screen, corporate branding/logos, and comprehensive analytics.',
+    price: 'Custom Quote',
+    priceLabel: 'Pricing',
+    features: [
+      'Customized package based on event requirements',
+      'Proposal prepared after consultation',
+      'High volume throughput & guest flow control',
+      'Custom green-screen & AI background replacement',
+      'Corporate branding, logos & custom wraps',
+      'Data capture & instant sharing analytics'
+    ],
+    image: '/images/corporate_booth.png',
+    link: '/packages/corporate-events',
+    buttonText: 'View Details',
+    isCustom: true,
+    isPopular: false
+  },
+  {
+    id: 'roaming-booth',
+    name: 'Roaming Booth',
+    tagline: 'Mobile handheld photo experience',
+    description: 'An attendant walks around your event capturing photos, GIFs, and Boomerangs. Photos delivered instantly. Suitable for weddings and corporate gatherings.',
+    price: 'Custom Quote',
+    priceLabel: 'Pricing',
+    features: [
+      'Mobile photographer service',
+      'Photos, GIFs & Boomerangs delivered instantly',
+      'Suitable for weddings and corporate gatherings',
+      'Perfect for cocktail hours and large spaces',
+      'Digital-only sharing via SMS & Email',
+      'On-site roaming attendant'
+    ],
+    image: '/images/ai_trading_card.png',
+    link: '/packages/roaming-booth',
+    buttonText: 'View Details',
+    isCustom: true,
+    isPopular: false
+  }
+];
+
+const getPackageImages = (id: string, defaultImage: string): string[] => {
+  switch (id) {
+    case 'digital-booth':
+      return [
+        'https://res.cloudinary.com/didqd1ixw/image/upload/q_auto/f_auto/v1781275325/IMG_6116_smctlt.jpg',
+        'https://res.cloudinary.com/didqd1ixw/image/upload/q_auto/f_auto/v1781275325/IMG_6167_vorrno.jpg',
+        'https://res.cloudinary.com/didqd1ixw/image/upload/q_auto/f_auto/v1781275324/IMG_6020_qkdphn.jpg'
+      ];
+    case 'premium-booth':
+      return ['/images/hero_booth_dc.png', '/images/wedding_booth.png', '/images/party_booth.png'];
+    case '360-booth':
+      return [
+        'https://res.cloudinary.com/didqd1ixw/video/upload/q_auto/f_auto/v1781273668/For_Subs_Riverside_dihh8a.mov',
+        '/images/three_sixty_booth.png',
+        '/images/corporate_booth.png'
+      ];
+    case 'glam-ai-booth':
+      return ['/images/ai_trading_card.png', '/images/wedding_booth.png', '/images/hero_booth_dc.png'];
+    case 'corporate-events':
+      return ['/images/corporate_booth.png', '/images/hero_booth_dc.png', '/images/ai_trading_card.png'];
+    case 'roaming-booth':
+      return ['/images/ai_trading_card.png', '/images/party_booth.png', '/images/wedding_booth.png'];
+    default:
+      return [defaultImage, '/images/party_booth.png', '/images/wedding_booth.png'];
+  }
+};
+
+const pricingCards = [
+  ...packages.map(pkg => ({
+    id: pkg.id,
+    name: pkg.name,
+    tagline: pkg.tagline,
+    description: pkg.description,
+    price: `$${pkg.price}`,
+    priceLabel: 'Price',
+    features: pkg.features,
+    image: pkg.image,
+    images: getPackageImages(pkg.id, pkg.image),
+    link: `/packages/${pkg.id}`,
+    buttonText: 'View Details',
+    isCustom: false,
+    isPopular: pkg.id === 'premium-booth'
+  })),
+  ...customPackages.map(pkg => ({
+    ...pkg,
+    images: getPackageImages(pkg.id, pkg.image)
+  }))
+];
+const parsePrice = (priceStr: string) => {
+  if (priceStr.startsWith('Starts from $')) {
+    return {
+      symbol: '$',
+      amount: priceStr.replace('Starts from $', ''),
+      suffix: '',
+      prefix: 'Starts from'
+    };
+  }
+  if (priceStr.startsWith('$')) {
+    return {
+      symbol: '$',
+      amount: priceStr.slice(1),
+      suffix: ' / event',
+      prefix: ''
+    };
+  }
+  return {
+    symbol: '',
+    amount: priceStr,
+    suffix: '',
+    prefix: ''
+  };
+};
+
+const packageOverlays: Record<string, { label: string; icon: string }[]> = {
+  'digital-booth': [
+    { label: '360° Experience', icon: 'Smartphone' },
+    { label: 'Unlimited Sessions', icon: 'Clock' },
+    { label: 'Instant Sharing', icon: 'Send' }
+  ],
+  'premium-booth': [
+    { label: '360° Experience', icon: 'Camera' },
+    { label: 'Unlimited Sessions', icon: 'Printer' },
+    { label: 'Instant Sharing', icon: 'User' }
+  ],
+  '360-booth': [
+    { label: '360° Experience', icon: 'Video' },
+    { label: 'Unlimited Sessions', icon: 'Clock' },
+    { label: 'Instant Sharing', icon: 'Send' }
+  ],
+  'glam-ai-booth': [
+    { label: 'Vogue Filter', icon: 'Sparkles' },
+    { label: 'DSLR Clarity', icon: 'Camera' },
+    { label: 'AI Generation', icon: 'Cpu' }
+  ],
+  'corporate-events': [
+    { label: 'Brand Activation', icon: 'Award' },
+    { label: 'Data Capture', icon: 'BarChart3' },
+    { label: 'Custom Wraps', icon: 'Paintbrush' }
+  ],
+  'roaming-booth': [
+    { label: 'Mobile Roaming', icon: 'Footprints' },
+    { label: 'Instant Delivery', icon: 'Zap' },
+    { label: 'GIFs & Videos', icon: 'Film' }
+  ]
+};
+
+const getPackageOverlays = (id: string) => {
+  return packageOverlays[id] || [
+    { label: 'Premium Quality', icon: 'Award' },
+    { label: 'Unlimited Sessions', icon: 'Clock' },
+    { label: 'Instant Sharing', icon: 'Send' }
+  ];
+};
+
+const getFeatureIcon = (text: string): string => {
+  const t = text.toLowerCase();
+  if (t.includes('dslr') || t.includes('camera') || t.includes('high-resolution') || t.includes('quality') || t.includes('photo')) return 'Camera';
+  if (t.includes('sharing') || t.includes('share') || t.includes('sms') || t.includes('email') || t.includes('deliver') || t.includes('instant sharing') || t.includes('digital sharing')) return 'Share2';
+  if (t.includes('unlimited')) return 'Repeat';
+  if (t.includes('print') || t.includes('prints')) return 'Printer';
+  if (t.includes('filter') || t.includes('smoothing') || t.includes('glam') || t.includes('beauty') || t.includes('vogue')) return 'Sparkles';
+  if (t.includes('attendant') || t.includes('attendants') || t.includes('service') || t.includes('staff')) return 'User';
+  if (t.includes('backdrop') || t.includes('backdrops') || t.includes('green-screen') || t.includes('screen') || t.includes('white, black')) return 'Image';
+  if (t.includes('gallery') || t.includes('online gallery')) return 'Globe';
+  if (t.includes('setup') || t.includes('dismantling') || t.includes('delivery') || t.includes('time') || t.includes('hour') || t.includes('hr')) return 'Clock';
+  if (t.includes('insured') || t.includes('liability') || t.includes('reliable') || t.includes('flow') || t.includes('control')) return 'ShieldCheck';
+  if (t.includes('power') || t.includes('backup') || t.includes('hotspot') || t.includes('wifi') || t.includes('cellular')) return 'Zap';
+  if (t.includes('video') || t.includes('slow-motion') || t.includes('360')) return 'Video';
+  if (t.includes('custom') || t.includes('template') || t.includes('design') || t.includes('overlay')) return 'Award';
+  return 'CheckCircle2';
+};
+---
+
+<Layout 
+  title="Packages & Pricing | Apex Snaps Premium Rentals" 
+  description="Explore our elite luxury photo booth rental packages. Premium layouts, DSLR clarity, vogue filters, and custom AI integrations."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pb-24 relative z-10">
+      <!-- Luxury Banner Header -->
+      <section class="w-full bg-gradient-to-b from-[#0F0F12] to-[#08080C] border-b border-white/5 py-20 text-center mb-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] bg-grid-pattern pointer-events-none"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
+          <h1 class="text-4xl md:text-5xl font-black text-white uppercase tracking-tight font-display mb-3">
+            Our <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ff007f] via-[#7c3aed] to-[#ff007f] bg-[size:200%] animate-text-gradient text-glow-pink font-display">Packages & Pricing</span>
+          </h1>
+          <p class="text-zinc-400 text-xs md:text-sm font-medium tracking-wide max-w-lg mx-auto">
+            Choose the perfect activation for your next event. Standard packages include free setup within 30 miles of ZIP Code 20171.
+          </p>
+          <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] mx-auto mt-5 rounded-full"></div>
+        </div>
+      </section>
+
+      <!-- Premium Redesigned Packages Grid (3 in a row) -->
+      <section class="max-w-7xl mx-auto px-4 md:px-8 mb-24 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch justify-items-center">
+          {pricingCards.map((card) => {
+            const parsed = parsePrice(card.price);
+            const overlays = getPackageOverlays(card.id);
+            return (
+              <div 
+                class={`package-vertical-card ${card.isPopular ? 'is-popular' : ''} group gsap-reveal`}
+              >
+                {card.isPopular && <div class="popular-top-bar" />}
+                
+                {/* Visual Frame & Slideshow at Top */}
+                <div class="package-slideshow-container-vertical">
+                  <div class="slideshow-wrapper w-full h-full relative">
+                    {card.images.map((imgSrc, index) => {
+                      const isVideo = imgSrc.endsWith('.mp4') || imgSrc.endsWith('.mov');
+                      return (
+                        <div 
+                          class="slide absolute inset-0 transition-transform duration-700 group-hover:scale-105 filter brightness-[0.85] group-hover:brightness-100"
+                          style={`animation: cssSlideshow 9s infinite; animation-delay: -${index * 3}s;`}
+                        >
+                          {isVideo ? (
+                            <video 
+                              src={imgSrc} 
+                              autoplay 
+                              loop 
+                              muted 
+                              playsinline 
+                              class="w-full h-full object-cover" 
+                            />
+                          ) : (
+                            <img 
+                              src={imgSrc} 
+                              alt={`${card.name} slide ${index + 1}`} 
+                              class="w-full h-full object-cover" 
+                            />
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div class="slideshow-overlay-bottom"></div>
+                  
+                  {/* Floating Badges Overlays */}
+                  <div class="visual-overlays-container-vertical">
+                    {overlays.map((overlay) => {
+                      const IconComponent = Icons[overlay.icon] || Icons.CheckCircle2;
+                      return (
+                        <div class="visual-overlay-badge-vertical">
+                          <IconComponent class="visual-overlay-icon-vertical" />
+                          <span>{overlay.label}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Content & Pricing */}
+                <div class="package-content-container-vertical">
+                  <div class="content-header-vertical">
+                    <span class="tagline-pill-vertical">
+                      {card.tagline}
+                    </span>
+                    
+                    <h3 class="package-name-title-vertical">
+                      {card.name}
+                    </h3>
+                    
+                    <p class="package-description-text-vertical">
+                      {card.description}
+                    </p>
+                  </div>
+
+                  <div class="card-divider-vertical"></div>
+
+                  {/* Features List (1 Column vertical) */}
+                  <ul class="features-list-vertical">
+                    {card.features.map((feat) => {
+                      const iconName = getFeatureIcon(feat);
+                      const IconComponent = Icons[iconName] || Icons.CheckCircle2;
+                      return (
+                        <li class="feature-item-vertical">
+                          <div class="feature-icon-box-vertical">
+                            <IconComponent class="feature-grid-icon-vertical" />
+                          </div>
+                          <span>{feat}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+
+                  {/* Bottom Dark Price Card */}
+                  <div class="price-gradient-card-vertical">
+                    <div class="price-header-row-vertical">
+                      <span class="price-gradient-label-vertical">
+                        {card.isCustom && card.price === 'Custom Quote' ? 'Pricing Model' : 'Starting From'}
+                      </span>
+                      <div class="price-gradient-container-vertical">
+                        {parsed.prefix && <span class="price-gradient-prefix-vertical">{parsed.prefix}</span>}
+                        {parsed.symbol && <span class="price-gradient-symbol-vertical">{parsed.symbol}</span>}
+                        <span class={`price-gradient-amount-vertical ${!parsed.symbol ? 'is-custom' : ''}`}>
+                          {parsed.amount}
+                        </span>
+                        {parsed.suffix && <span class="price-gradient-suffix-vertical">{parsed.suffix}</span>}
+                      </div>
+                    </div>
+
+                    <div class="price-card-divider-vertical"></div>
+
+                    {/* Trust badges */}
+                    <div class="trust-badges-column-vertical">
+                      <div class="trust-badge-item-vertical">
+                        <Icons.MapPin class="trust-badge-icon-vertical" />
+                        <span>Free setup within 30 miles</span>
+                      </div>
+                      <div class="trust-badge-item-vertical">
+                        <Icons.ShieldCheck class="trust-badge-icon-vertical" />
+                        <span>Fully insured & reliable</span>
+                      </div>
+                      <div class="trust-badge-item-vertical">
+                        <Icons.Heart class="trust-badge-icon-vertical" />
+                        <span>Perfect for any occasion</span>
+                      </div>
+                    </div>
+
+                    {/* Action Button */}
+                    <div class="price-action-wrapper-vertical">
+                      <a 
+                        href={card.link}
+                        class="price-cta-btn-vertical"
+                      >
+                        <span>{card.isCustom && card.price === 'Custom Quote' ? 'Get a Custom Quote' : 'Select This Package'}</span>
+                        <Icons.ChevronRight class="price-cta-chevron-vertical" />
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Add-on Options Table -->
+      <section class="max-w-3xl mx-auto px-4 md:px-8 mb-16 gsap-reveal">
+        <h3 class="text-xl lg:text-2xl font-black text-white uppercase tracking-tight mb-6 font-display text-center">
+          ADD-ON OPTIONS & PRICING
+        </h3>
+        <div class="border border-white/5 rounded-2xl overflow-hidden shadow-lg glass-card">
+          <table class="w-full text-left border-collapse text-xs md:text-sm">
+            <thead>
+              <tr class="bg-white/3 border-b border-white/5 text-zinc-300 font-bold uppercase text-[10px]">
+                <th class="p-4 border-r border-white/5 font-bold">Add-on options</th>
+                <th class="p-4 text-right font-bold">Price Range / Rate</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5 text-zinc-300 font-medium">
+              {settings.pricingAddons.map((addon) => (
+                <tr class="hover:bg-white/3">
+                  <td class="p-4 border-r border-white/5 font-bold text-white">
+                    <div>{addon.name}</div>
+                    <div class="text-[10px] text-zinc-400 font-normal mt-0.5">{addon.description}</div>
+                  </td>
+                  <td class="p-4 text-right font-black text-[#ff007f] font-mono text-sm shrink-0 whitespace-nowrap text-glow-pink">
+                    {getAddonDisplayPrice(addon.id, addon.price)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<style is:global>
+@keyframes cssSlideshow {
+  0%, 26.67% {
+    opacity: 1;
+    visibility: visible;
+  }
+  33.33%, 93.33% {
+    opacity: 0;
+    visibility: hidden;
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+.slideshow-wrapper .slide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.package-vertical-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}
+
+.package-vertical-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.01);
+  border-color: #e2e8f0;
+}
+
+.package-vertical-card.is-popular {
+  border-color: rgba(255, 0, 127, 0.3);
+  box-shadow: 0 12px 32px rgba(255, 0, 127, 0.06);
+}
+.package-vertical-card.is-popular:hover {
+  border-color: rgba(255, 0, 127, 0.55);
+  box-shadow: 0 24px 48px rgba(255, 0, 127, 0.16);
+}
+
+.popular-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #ff007f, #7c3aed);
+  z-index: 15;
+}
+
+.package-slideshow-container-vertical {
+  width: 100%;
+  height: 14rem;
+  position: relative;
+  overflow: hidden;
+  background-color: #09090b;
+  flex-shrink: 0;
+}
+
+.slideshow-overlay-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.visual-overlays-container-vertical {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.visual-overlay-badge-vertical {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  color: #ffffff !important;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.visual-overlay-icon-vertical {
+  width: 12px;
+  height: 12px;
+  color: #818cf8;
+}
+
+.package-content-container-vertical {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: #ffffff;
+  padding: 24px;
+  flex-grow: 1;
+}
+
+.tagline-pill-vertical {
+  display: inline-block;
+  padding: 5px 12px;
+  background: #fdf2f8; /* pink-50 */
+  border-radius: 9999px;
+  color: #db2777 !important; /* pink-600 */
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 10px;
+  text-align: left;
+  width: fit-content;
+}
+
+.package-name-title-vertical {
+  font-family: var(--font-display, sans-serif);
+  font-size: 1.5rem;
+  font-weight: 950;
+  color: #0f172a !important; /* Slate 900 */
+  line-height: 1.2;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.package-description-text-vertical {
+  font-size: 12px;
+  font-weight: 500;
+  color: #64748b !important; /* Slate 500 */
+  line-height: 1.55;
+  margin-bottom: 16px;
+  text-align: left;
+  min-height: 56px;
+}
+
+.card-divider-vertical {
+  height: 1px;
+  background-color: #f1f5f9;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.features-list-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.feature-item-vertical {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.feature-icon-box-vertical {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  color: #6366f1;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feature-grid-icon-vertical {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.0;
+}
+
+.feature-item-vertical span {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569 !important; /* Slate 600 */
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.price-gradient-card-vertical {
+  background: linear-gradient(135deg, #0f172a 0%, #050814 100%);
+  border-radius: 18px;
+  padding: 20px;
+  color: #ffffff;
+  width: 100%;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  margin-top: auto;
+}
+
+.price-header-row-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.price-gradient-label-vertical {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #94a3b8 !important; /* Slate 400 */
+  margin-bottom: 4px;
+  text-align: left;
+}
+
+.price-gradient-container-vertical {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-display, sans-serif);
+}
+
+.price-gradient-prefix-vertical {
+  font-size: 10px;
+  font-weight: 850;
+  color: #94a3b8 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 6px;
+  align-self: center;
+}
+
+.price-gradient-symbol-vertical {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #a78bfa !important;
+  margin-right: 1px;
+  align-self: flex-start;
+  margin-top: 0.15rem;
+}
+
+.price-gradient-amount-vertical {
+  font-size: 2.4rem;
+  font-weight: 950;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #c084fc 0%, #f472b6 50%, #818cf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.price-gradient-amount-vertical.is-custom {
+  font-size: 1.75rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #f472b6 0%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.price-gradient-suffix-vertical {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #64748b !important;
+  margin-left: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.price-card-divider-vertical {
+  height: 1px;
+  background-color: rgba(255, 255, 255, 0.08);
+  width: 100%;
+  margin: 14px 0;
+}
+
+.trust-badges-column-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.trust-badge-item-vertical {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trust-badge-item-vertical span {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #94a3b8 !important; /* Slate 400 */
+  text-align: left;
+}
+
+.trust-badge-icon-vertical {
+  width: 13px;
+  height: 13px;
+  color: #818cf8;
+  flex-shrink: 0;
+}
+
+.price-action-wrapper-vertical {
+  width: 100%;
+}
+
+.price-cta-btn-vertical {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #d946ef, #8b5cf6, #6366f1);
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffffff !important;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 4px 15px rgba(139, 92, 246, 0.25);
+}
+.price-cta-btn-vertical:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(139, 92, 246, 0.45);
+  opacity: 0.96;
+}
+
+.price-cta-chevron-vertical {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.price-cta-btn-vertical:hover .price-cta-chevron-vertical {
+  transform: translateX(4px);
+}
+</style>

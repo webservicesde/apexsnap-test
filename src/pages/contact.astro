@@ -1,0 +1,239 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { Mail, Phone, MapPin, Sparkles, Send } from 'lucide-react';
+---
+
+<Layout 
+  title="Contact Us | Apex Snaps Premium Rentals" 
+  description="Request a custom quote or schedule a consultation. Build the ultimate luxury photo activation for your wedding or corporate gala."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-[#ff007f]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-[#7c3aed]/5 blur-[200px] z-0 animate-pulse-slow"></div>
+
+    <main class="flex-grow pt-10 pb-24 relative z-10">
+      <section class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <!-- Info Column -->
+        <div class="lg:col-span-5 flex flex-col gap-8 gsap-reveal">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f] mb-4">
+              <Sparkles class="w-3.5 h-3.5" /> Luxury Inquiries
+            </div>
+            <h1 class="text-4xl md:text-6xl font-black text-white leading-tight mb-4 uppercase font-display">
+              CONNECT WITH APEX
+            </h1>
+            <p class="text-zinc-400 text-sm leading-relaxed max-w-sm font-medium">
+              Let us help you plan your next event activation. Submit details about your venue, date, and vision, and our team will get in touch within 24 hours.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-6">
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/10 border border-[#7c3aed]/25 flex items-center justify-center text-[#7c3aed]">
+                <Mail class="w-5 h-5" />
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Email Us</p>
+                <a href="mailto:info@apexsnaps.com" class="text-white text-sm font-semibold hover:text-[#ff007f] transition-colors">info@apexsnaps.com</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/10 border border-[#7c3aed]/25 flex items-center justify-center text-[#7c3aed]">
+                <Phone class="w-5 h-5" />
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Call Us</p>
+                <a href="tel:+15714305887" class="text-white text-sm font-semibold hover:text-[#ff007f] transition-colors">571-430-5887</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/10 border border-[#7c3aed]/25 flex items-center justify-center text-[#7c3aed]">
+                <MapPin class="w-5 h-5" />
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Creative Studio</p>
+                <p class="text-white text-sm font-semibold">2496 Sycamore Lakes CV, Herndon VA 20171</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-10 h-10 rounded-xl bg-[#7c3aed]/10 border border-[#7c3aed]/25 flex items-center justify-center text-[#7c3aed]">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div>
+                <p class="text-[10px] text-zinc-500 uppercase tracking-widest font-bold">Office Hours</p>
+                <p class="text-white text-sm font-semibold">Monday–Saturday 9:00 AM – 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lead Capture Form Column -->
+        <div class="lg:col-span-7 gsap-reveal">
+          <div class="glass-card rounded-3xl p-8 border-white/5 relative overflow-hidden bg-white/2">
+            <div id="contact-form-wrapper">
+              <h2 class="text-xl md:text-2xl font-black text-white mb-6 font-display uppercase">REQUEST A QUOTE</h2>
+              
+              <form id="contact-lead-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="flex flex-col gap-2">
+                  <label for="lead-name" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Full Name *</label>
+                  <input 
+                    type="text" 
+                    id="lead-name" 
+                    required 
+                    placeholder="Victoria Sterling" 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="lead-email" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Email Address *</label>
+                  <input 
+                    type="email" 
+                    id="lead-email" 
+                    required 
+                    placeholder="v.sterling@domain.com" 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="lead-phone" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Phone Number *</label>
+                  <input 
+                    type="tel" 
+                    id="lead-phone" 
+                    required 
+                    placeholder="310-555-0144" 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="lead-type" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Event Type</label>
+                  <select 
+                    id="lead-type" 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors appearance-none"
+                  >
+                    <option value="Wedding" class="bg-zinc-950">Wedding Celebration</option>
+                    <option value="Corporate" class="bg-zinc-950">Corporate Activation</option>
+                    <option value="VIP Gala" class="bg-zinc-950">VIP Private Gala</option>
+                    <option value="Other" class="bg-zinc-950">Other Event</option>
+                  </select>
+                </div>
+
+                <div class="flex flex-col gap-2">
+                  <label for="lead-date" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Event Date (Optional)</label>
+                  <input 
+                    type="date" 
+                    id="lead-date" 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors"
+                  />
+                </div>
+
+                <div class="flex flex-col gap-2 md:col-span-2">
+                  <label for="lead-notes" class="text-[10px] text-zinc-400 uppercase tracking-wider font-bold">Event details & Vision</label>
+                  <textarea 
+                    id="lead-notes" 
+                    rows="4" 
+                    placeholder="Tell us about your theme, backdrop preferences, or if you need custom AI card options..." 
+                    class="w-full bg-white/2 border border-white/5 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#ff007f] focus:shadow-[0_0_15px_rgba(255,0,127,0.25)] transition-colors resize-none"
+                  ></textarea>
+                </div>
+
+                <div class="md:col-span-2 mt-2">
+                  <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-[#ff007f] to-[#7c3aed] hover:from-[#e60072] hover:to-[#6d28d9] text-white text-xs font-black uppercase tracking-widest py-4 rounded-xl transition-all duration-300 shadow-[0_0_30px_rgba(255,0,127,0.3)] hover:shadow-[0_0_40px_rgba(255,0,127,0.5)] scale-100 hover:scale-[1.01] transform flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    Submit Quote Inquiry <Send class="w-4 h-4" />
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Success Card -->
+            <div id="contact-success-card" class="hidden flex-col items-center text-center py-10 gap-4">
+              <div class="w-16 h-16 rounded-full bg-[#ff007f]/20 border border-[#ff007f]/30 flex items-center justify-center text-[#ff007f] mb-2 text-glow-pink">
+                <Sparkles class="w-8 h-8" />
+              </div>
+              <h3 class="text-2xl font-black text-white font-display">INQUIRY RECEIVED</h3>
+              <p class="text-zinc-400 text-sm max-w-sm font-medium">
+                Thank you! Your quote request has been stored. An accounts executive will contact you shortly with custom layouts and rates.
+              </p>
+              <button 
+                id="reset-form-btn" 
+                class="mt-4 px-6 py-2.5 border border-white/10 hover:border-[#ff007f] bg-white/2 hover:bg-white/4 text-zinc-150 text-xs font-bold rounded-lg uppercase tracking-wider transition-all shadow-sm cursor-pointer"
+              >
+                Send Another Request
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('contact-lead-form');
+    const wrapper = document.getElementById('contact-form-wrapper');
+    const successCard = document.getElementById('contact-success-card');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    if (form && wrapper && successCard && resetBtn) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Gather values
+        const name = (document.getElementById('lead-name') as HTMLInputElement).value;
+        const email = (document.getElementById('lead-email') as HTMLInputElement).value;
+        const phone = (document.getElementById('lead-phone') as HTMLInputElement).value;
+        const eventType = (document.getElementById('lead-type') as HTMLSelectElement).value;
+        const eventDate = (document.getElementById('lead-date') as HTMLInputElement).value;
+        const notes = (document.getElementById('lead-notes') as HTMLTextAreaElement).value;
+
+        // Submit to dbAPI
+        import('../lib/db').then(({ dbAPI }) => {
+          dbAPI.createLead({
+            name,
+            email,
+            phone,
+            eventDate: eventDate || undefined,
+            eventType: eventType || undefined,
+            notes: notes || undefined
+          }).then(() => {
+            // Display success
+            wrapper.classList.add('hidden');
+            successCard.classList.remove('hidden');
+            successCard.classList.add('flex');
+          }).catch(err => {
+            console.error("Error creating lead:", err);
+            alert("Something went wrong. Please check connection and try again.");
+          });
+        });
+      });
+
+      resetBtn.addEventListener('click', () => {
+        // Reset form
+        (form as HTMLFormElement).reset();
+        successCard.classList.remove('flex');
+        successCard.classList.add('hidden');
+        wrapper.classList.remove('hidden');
+      });
+    }
+  });
+</script>

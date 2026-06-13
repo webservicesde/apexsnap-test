@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CustomerPortal from '../components/portal/CustomerPortal';
+import { ArrowLeft } from 'lucide-react';
+---
+
+<Layout 
+  title="Customer Portal | Apex Snaps Client Space" 
+  description="Manage your event reservations, review your details, pay invoice balances, and customize your layouts in your private client space."
+>
+  <!-- Full screen, non-scrollable SaaS layout wrapper -->
+  <main class="w-screen h-screen overflow-hidden relative z-20 bg-[#F8F9FA] text-zinc-900">
+    <CustomerPortal client:only="react" />
+  </main>
+</Layout>
+
+<style is:global>
+  html, body {
+    overflow: hidden !important;
+    height: 100vh !important;
+    margin: 0;
+    padding: 0;
+  }
+</style>

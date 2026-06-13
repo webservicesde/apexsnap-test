@@ -1,0 +1,254 @@
+---
+const navItems = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '#' },
+  { name: 'Packages', href: '/packages' },
+  { name: 'Contact', href: '/contact' }
+];
+
+const currentPath = Astro.url.pathname;
+const isHome = currentPath === '/' || currentPath === '';
+---
+
+<header class="sticky top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/50 relative">
+  <nav class="max-w-7xl mx-auto px-6 md:px-8 py-3 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 group" aria-label="Apex Snaps Home">
+      <img 
+        src="/headericon.png" 
+        alt="Apex Snaps Logo" 
+        class="h-8 md:h-9.5 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]" 
+      />
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+      {/* Home */}
+      <li class="relative group py-2">
+        <a href="/" class="hover:text-slate-900 transition-colors duration-200 flex items-center gap-1.5 py-1">
+          <span>Home</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-slate-400 transition-transform duration-300 group-hover:rotate-180">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-44 bg-white border border-slate-200/60 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-lg flex flex-col gap-1 z-50 text-left normal-case">
+          <a href="/#reviews" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Client Reviews</a>
+          <a href="/#features" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Service Features</a>
+        </div>
+      </li>
+
+      {/* Packages */}
+      <li class="relative group py-2">
+        <a href="/packages" class="hover:text-slate-900 transition-colors duration-200 flex items-center gap-1.5 py-1">
+          <span>Packages</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-slate-400 transition-transform duration-300 group-hover:rotate-180">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-44 bg-white border border-slate-200/60 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-lg flex flex-col gap-1 z-50 text-left normal-case">
+          <a href="/packages/digital-booth" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Digital Booth</a>
+          <a href="/packages/premium-booth" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">DSLR Booth</a>
+          <a href="/packages/360-booth" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">360 Video Booth</a>
+        </div>
+      </li>
+
+      {/* Services */}
+      <li class="relative group py-2">
+        <a href="#" class="hover:text-slate-900 transition-colors duration-200 flex items-center gap-1.5 py-1">
+          <span>Services</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-slate-400 transition-transform duration-300 group-hover:rotate-180">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-44 bg-white border border-slate-200/60 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-lg flex flex-col gap-1 z-50 text-left normal-case">
+          <a href="/weddings" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Weddings</a>
+          <a href="/corporate" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Corporate</a>
+          <a href="/booking?type=School" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">School Events</a>
+          <a href="/booking?type=Birthday" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Birthdays</a>
+          <a href="/booking?type=Private" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Private Events</a>
+          <a href="/templates" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-[#ff007f] hover:text-[#ff007f] transition-all font-bold border-t border-slate-100 mt-1 flex items-center gap-1">
+            <span>Print Layouts</span>
+            <span class="text-[8px] bg-[#ff007f]/10 text-[#ff007f] px-1 py-0.2 rounded-md font-extrabold uppercase">New</span>
+          </a>
+        </div>
+      </li>
+
+
+
+      {/* Contact */}
+      <li class="relative group py-2">
+        <a href="/contact" class="hover:text-slate-900 transition-colors duration-200 flex items-center gap-1.5 py-1">
+          <span>Contact</span>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3 h-3 text-slate-400 transition-transform duration-300 group-hover:rotate-180">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </a>
+        <div class="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-44 bg-white border border-slate-200/60 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-lg flex flex-col gap-1 z-50 text-left normal-case">
+          <a href="/contact" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Inquiry Form</a>
+          <a href="/contact" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Live Chat</a>
+          <a href="/contact" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Call Helpline</a>
+          <a href="mailto:info@apexsnaps.com" class="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Email Helpline</a>
+        </div>
+      </li>
+    </ul>
+
+    <!-- CTA & Auth Actions -->
+    <div class="hidden md:flex items-center gap-4">
+      <!-- Contact & Social Buttons -->
+      <div class="flex items-center gap-3.5 mr-2">
+        <a href="tel:+15714305887" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Call Us">
+          <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+        </a>
+        <a href="mailto:info@apexsnaps.com" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Email Us">
+          <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://www.facebook.com/apexsnaps" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Facebook">
+          <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/apexsnapsdmv/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Instagram">
+          <svg class="h-4.5 w-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </a>
+      </div>
+      <a 
+        href="/portal" 
+        class="text-xs font-semibold uppercase tracking-wider text-slate-500 hover:text-slate-900 transition-colors duration-300 mr-2"
+      >
+        Client Portal
+      </a>
+      <a 
+        href="/booking" 
+        class="relative inline-flex items-center justify-center px-6 py-2.5 text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-xl overflow-hidden group transition-all duration-300 hover:opacity-90 shadow-[0_0_20px_rgba(255,0,127,0.3)]"
+      >
+        Book Now
+      </a>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button 
+      id="mobile-menu-btn" 
+      class="lg:hidden p-2 text-slate-600 hover:text-slate-900 transition-colors"
+      aria-label="Toggle Menu"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </nav>
+
+  {/* Glowing border line */}
+  <div class="h-[1.5px] w-full bg-gradient-to-r from-transparent via-[#ff007f] to-[#7c3aed] absolute bottom-0 left-0 opacity-80 pointer-events-none"></div>
+
+  <!-- Mobile Dropdown menu -->
+  <div 
+    id="mobile-menu" 
+    class="hidden absolute top-full left-0 right-0 bg-white/95 backdrop-blur-md p-6 flex-col gap-4 border-b border-slate-200/60 shadow-lg z-50 lg:hidden"
+  >
+    <ul class="flex flex-col gap-4 text-sm font-semibold">
+      {navItems.map((item) => {
+        if (item.name === 'Services') {
+          return (
+            <li class="flex flex-col gap-2">
+              <span class="text-xs uppercase tracking-wider text-slate-400 font-bold block mb-1">Services</span>
+              <ul class="pl-4 flex flex-col gap-2.5 text-sm border-l border-slate-200">
+                <li><a href="/weddings" class="block text-slate-600 hover:text-[#ff007f] transition-colors font-bold">Weddings</a></li>
+                <li><a href="/corporate" class="block text-slate-600 hover:text-[#ff007f] transition-colors font-bold">Corporate</a></li>
+                <li><a href="/booking?type=School" class="block text-slate-600 hover:text-[#ff007f] transition-colors font-bold">School Events</a></li>
+                <li><a href="/booking?type=Birthday" class="block text-slate-600 hover:text-[#ff007f] transition-colors font-bold">Birthdays</a></li>
+                <li><a href="/booking?type=Private" class="block text-slate-600 hover:text-[#ff007f] transition-colors font-bold">Private Events</a></li>
+                <li class="border-t border-slate-100 pt-1.5 mt-1.5">
+                  <a href="/templates" class="block text-[#ff007f] hover:text-[#ff007f] transition-colors font-black flex items-center gap-1">
+                    <span>Print Layouts</span>
+                    <span class="text-[8px] bg-[#ff007f]/10 text-[#ff007f] px-1.5 py-0.2 rounded font-extrabold uppercase">New</span>
+                  </a>
+                </li>
+              </ul>
+            </li>
+          );
+        }
+        return (
+          <li>
+            <a 
+              href={item.href} 
+              class={`block py-2 text-base transition-colors ${currentPath === item.href ? 'text-[#ff007f]' : 'text-slate-600 hover:text-slate-900'}`}
+            >
+              {item.name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="h-[1px] bg-slate-200/60 my-2"></div>
+    <!-- Social & Contact Row in Mobile Dropdown -->
+    <div class="flex items-center justify-center gap-6 py-2">
+      <a href="tel:+15714305887" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Call Us">
+        <svg class="h-5.5 w-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </a>
+      <a href="mailto:info@apexsnaps.com" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Email Us">
+        <svg class="h-5.5 w-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+          <polyline points="22,6 12,13 2,6"></polyline>
+        </svg>
+      </a>
+      <a href="https://www.facebook.com/apexsnaps" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Facebook">
+        <svg class="h-5.5 w-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+        </svg>
+      </a>
+      <a href="https://www.instagram.com/apexsnapsdmv/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-slate-900 transition-colors duration-300" title="Instagram">
+        <svg class="h-5.5 w-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+    <div class="h-[1px] bg-slate-200/60 my-2"></div>
+    <div class="flex flex-col gap-4">
+      <a 
+        href="/portal" 
+        class="text-center py-2 text-sm text-slate-600 hover:text-slate-900 font-medium transition-colors"
+      >
+        Client Portal
+      </a>
+      <a 
+        href="/booking" 
+        class="w-full text-center py-3 text-sm font-bold uppercase tracking-wider text-white bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-xl"
+      >
+        Book Now
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  if (btn && menu) {
+    btn.addEventListener('click', () => {
+      menu.classList.toggle('hidden');
+      menu.classList.toggle('flex');
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!btn.contains(e.target as Node) && !menu.contains(e.target as Node)) {
+        menu.classList.add('hidden');
+        menu.classList.remove('flex');
+      }
+    });
+  }
+</script>

@@ -1,0 +1,148 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/shared/Navbar.astro';
+import Footer from '../components/shared/Footer.astro';
+import { Shield, Eye, Lock, FileText, CheckCircle } from 'lucide-react';
+---
+
+<Layout 
+  title="Privacy Policy | Apex Snaps" 
+  description="Learn how Apex Snaps protects, collects, and manages your personal data and event captured media."
+>
+  <Navbar />
+
+  <div class="dark-theme bg-[#08080C] text-zinc-100 flex flex-col flex-grow relative overflow-hidden font-sans">
+    
+    <!-- Decorative Glowing Orbs -->
+    <div class="pointer-events-none absolute top-[-10%] left-[-20%] h-[800px] w-[800px] rounded-full bg-glow-pink z-0"></div>
+    <div class="pointer-events-none absolute top-[30%] right-[-20%] h-[800px] w-[800px] rounded-full bg-glow-purple z-0"></div>
+
+    <main class="flex-grow pt-20 pb-28 relative z-10">
+      <div class="max-w-4xl mx-auto px-4 md:px-8">
+        
+        <!-- Header -->
+        <div class="flex flex-col items-center text-center gap-6 mb-16">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#ff007f]/10 border border-[#ff007f]/25 text-xs font-bold uppercase tracking-wider text-[#ff007f] shadow-[0_0_15px_rgba(255,0,127,0.1)]">
+            <Shield class="w-4 h-4" /> Trusted & Secure
+          </div>
+          <h1 class="text-4xl md:text-6xl font-black text-white leading-none uppercase font-display">
+            PRIVACY POLICY
+          </h1>
+          <div class="w-16 h-1 bg-gradient-to-r from-[#ff007f] to-[#7c3aed] rounded-full"></div>
+          <p class="text-zinc-400 text-sm md:text-base leading-relaxed max-w-xl font-medium">
+            Effective Date: June 13, 2026. Your privacy and trust are paramount. Learn how we handle your information and captured event media safely.
+          </p>
+        </div>
+
+        <!-- Content Glass Card -->
+        <div class="glass-card rounded-3xl p-8 md:p-12 border border-white/5 bg-white/2 shadow-2xl relative z-10 flex flex-col gap-10 text-left text-zinc-350 text-sm md:text-base leading-relaxed font-medium">
+          
+          <!-- Section 1 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <FileText class="w-5 h-5 text-[#ff007f]" /> 1. OVERVIEW & COMMITMENT
+            </h2>
+            <p>
+              Apex Snaps Inc. ("we," "our," or "us") provides luxury digital photo booths, 360 platform rentals, and custom photo activations. This Privacy Policy describes how we collect, use, process, and safeguard your personal information and any media captured by our photo booths at your events. By booking our services or interacting with our online portals, you agree to the terms described herein.
+            </p>
+          </div>
+
+          <hr class="border-white/5" />
+
+          <!-- Section 2 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <Eye class="w-5 h-5 text-[#ff007f]" /> 2. INFORMATION WE COLLECT
+            </h2>
+            <p>
+              To deliver our premium event activations, we collect the following types of information:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 mt-2">
+              <li><strong>Contact & Booking Information:</strong> Full name, email address, phone number, billing address, and organization details.</li>
+              <li><strong>Event Logistics Data:</strong> Event date, venue name, address, setup time, package preferences, print templates, and event schedules.</li>
+              <li><strong>Captured Event Media:</strong> High-resolution photos, short video clips, GIFs, and slow-motion footage captured by our DSLR or iPad camera equipment during your active event hours.</li>
+              <li><strong>Digital Sharing Logs:</strong> Phone numbers and email addresses entered by guests at our sharing consoles to retrieve their captured media.</li>
+            </ul>
+          </div>
+
+          <hr class="border-white/5" />
+
+          <!-- Section 3 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <Lock class="w-5 h-5 text-[#ff007f]" /> 3. HOW WE USE YOUR DATA
+            </h2>
+            <p>
+              We process data for clear, specific reasons aligned with delivering an exceptional photo experience:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 mt-2">
+              <li><strong>Service Execution:</strong> Coordinating setups, logistics, customization of overlays, and billing.</li>
+              <li><strong>Instant Social Sharing:</strong> Delivering captures via SMS, Email, AirDrop, or QR Code during the event.</li>
+              <li><strong>Media Galleries:</strong> Hosting password-protected or public digital albums post-event so you and your guests can download captures.</li>
+              <li><strong>Safety & Compliance:</strong> Ensuring operations comply with local regulations and protecting our equipment against unauthorized usage.</li>
+            </ul>
+            <p class="mt-2 text-zinc-400 italic">
+              Note: We do not sell, rent, or trade your personal information or captured media to third-party advertisers or brokers.
+            </p>
+          </div>
+
+          <hr class="border-white/5" />
+
+          <!-- Section 4 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <CheckCircle class="w-5 h-5 text-[#ff007f]" /> 4. DATA SECURITY & RETENTION
+            </h2>
+            <p>
+              We prioritize data safety with modern, industrial-grade practices:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 mt-2">
+              <li><strong>Payment Processing:</strong> All credit card details are handled via fully PCI-compliant third-party systems (such as Stripe). We do not store raw card numbers.</li>
+              <li><strong>Media Storage:</strong> Event photos and videos are securely stored in our cloud infrastructure (via Cloudinary or Firebase).</li>
+              <li><strong>Gallery Expiry & Takedown:</strong> By default, we retain digital event galleries for twelve (12) months. Event organizers can request the early deletion of their online gallery or specific photos at any time by contacting us.</li>
+            </ul>
+          </div>
+
+          <hr class="border-white/5" />
+
+          <!-- Section 5 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <Shield class="w-5 h-5 text-[#ff007f]" /> 5. YOUR RIGHTS & CHOICE
+            </h2>
+            <p>
+              You maintain control over your personal data. You may request to:
+            </p>
+            <ul class="list-disc pl-6 space-y-2 mt-2">
+              <li>Access all personal data or captured media files associated with your name or booking.</li>
+              <li>Correct any inaccurate contact details in your client space.</li>
+              <li>Delete specific event photos, video reels, or entire online folders.</li>
+              <li>Opt-out of any promotional or newsletter distributions.</li>
+            </ul>
+          </div>
+
+          <hr class="border-white/5" />
+
+          <!-- Section 6 -->
+          <div class="flex flex-col gap-4">
+            <h2 class="text-xl md:text-2xl font-black text-white uppercase font-display flex items-center gap-3">
+              <FileText class="w-5 h-5 text-[#ff007f]" /> 6. CONTACT INFORMATION
+            </h2>
+            <p>
+              If you have any questions, concerns, or requests regarding this Privacy Policy, please feel free to reach out:
+            </p>
+            <div class="bg-white/1 border border-white/5 rounded-2xl p-6 mt-2 space-y-2 text-zinc-300">
+              <p><strong>Email:</strong> <a href="mailto:info@apexsnaps.com" class="text-[#ff007f] hover:underline">info@apexsnaps.com</a></p>
+              <p><strong>Phone:</strong> <a href="tel:+15714305887" class="text-[#ff007f] hover:underline">571-430-5887</a></p>
+              <p><strong>Office:</strong> 2496 Sycamore Lakes CV, Herndon VA 20171</p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <Footer />
+</Layout>
