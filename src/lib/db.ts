@@ -53,6 +53,7 @@ export interface Booking {
   clientSignature?: string;
   signedAt?: string;
   clientIp?: string;
+  password?: string;
 }
 
 export interface Lead {

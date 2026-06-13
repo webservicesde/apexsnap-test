@@ -691,6 +691,7 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
       let finalCustomerId = 'cust-' + Math.floor(1000 + Math.random() * 9000);
       const randHex = Math.random().toString(36).substring(2, 8).toUpperCase();
       const tempPassword = `AS-${randHex}`;
+      let isNewUser = true;
 
       if (isConfigValid && auth) {
         try {
@@ -698,6 +699,7 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
           finalCustomerId = userCredential.user.uid;
         } catch (authErr: any) {
           if (authErr.code === 'auth/email-already-in-use') {
+            isNewUser = false;
             const users = await dbAPI.getAllUsers();
             const existing = users.find(u => u.email.toLowerCase() === customerEmail.toLowerCase());
             if (existing) {
@@ -706,6 +708,13 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
           } else {
             console.warn("Firebase Auth registration failed:", authErr);
           }
+        }
+      } else {
+        const users = await dbAPI.getAllUsers();
+        const existing = users.find(u => u.email.toLowerCase() === customerEmail.toLowerCase());
+        if (existing) {
+          isNewUser = false;
+          finalCustomerId = existing.uid;
         }
       }
 
@@ -752,7 +761,8 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
         signatureName,
         clientSignature: '',
         signedAt: formatSignedAtDate(new Date()),
-        clientIp
+        clientIp,
+        ...(isNewUser ? { password: tempPassword } : {})
       });
 
       if (appliedPromo) {
@@ -763,17 +773,21 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
         }
       }
 
-      await dbAPI.saveUserProfile({
-        uid: finalCustomerId,
-        email: customerEmail,
-        displayName: fullCustName,
-        role: 'customer',
-        phoneNumber: customerPhone,
-        createdAt: new Date().toISOString(),
-        password: tempPassword
-      });
+      if (isNewUser) {
+        await dbAPI.saveUserProfile({
+          uid: finalCustomerId,
+          email: customerEmail,
+          displayName: fullCustName,
+          role: 'customer',
+          phoneNumber: customerPhone,
+          createdAt: new Date().toISOString(),
+          password: tempPassword
+        });
+        setGeneratedPassword(tempPassword);
+      } else {
+        setGeneratedPassword('');
+      }
 
-      setGeneratedPassword(tempPassword);
       setConfirmedBooking(newBooking);
       setStep(5); // Success step
     } catch (error) {
