@@ -183,6 +183,12 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
     </div>
   `;
 
+  const payButton = booking.invoiceId ? `
+    <div style="text-align: center; margin: 20px 0 30px 0;">
+      <a href="https://apexsnaps.com/pay?invoiceId=${booking.invoiceId}&amount=${booking.totalPrice}&email=${encodeURIComponent(booking.customerEmail)}" style="display: inline-block; background: linear-gradient(135deg, #7c3aed 0%, #ff007f 100%); color: #ffffff !important; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-align: center; box-shadow: 0 4px 15px rgba(124, 111, 247, 0.2);" target="_blank">Pay Invoice Online</a>
+    </div>
+  ` : '';
+
   switch (type) {
     case 'registered':
       return {
@@ -192,6 +198,7 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
           `<h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 20px;">Thank you for choosing Apex Snaps!</h2>
            <p style="margin-bottom: 20px;">We have successfully received your reservation request. Our team will review the details and venue logistics and update your status shortly. Below is a summary of your inquiry:</p>
            ${summaryBox}
+           ${payButton}
            ${credentialsBox}
            <p style="margin-bottom: 20px;">You can view your booking status, sign contracts, or complete payments at any time by logging into the client console.</p>
            ${portalButton}
@@ -207,6 +214,7 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
           `<h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 20px;">Your Reservation is Officially Confirmed!</h2>
            <p style="margin-bottom: 20px;">Great news! We have confirmed availability for your event date. Your digital activation setup is locked in. Here are your confirmed details:</p>
            ${summaryBox}
+           ${payButton}
            ${credentialsBox}
            <p style="margin-bottom: 20px;">Our creative attendants will handle the complete drop-off, calibration, and support. Please make sure the venue has designated power access and space as outlined in the agreement.</p>
            ${portalButton}
@@ -235,6 +243,7 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
           `<h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 20px;">Get Ready for Your Custom Activation Today!</h2>
            <p style="margin-bottom: 20px;">Today is the day! Our team is preparing to deliver and set up your premium digital booth activation. Below is a final confirmation of the event schedule:</p>
            ${summaryBox}
+           ${payButton}
            <p style="margin-bottom: 20px;">Our on-site setup team will arrive at the venue coordinate timings to calibrate the booth, overlays, and lighting. We look forward to creating unforgettable digital memories for your guests!</p>
            ${portalButton}
            ${termsBlock}`
