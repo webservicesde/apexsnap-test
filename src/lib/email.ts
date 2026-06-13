@@ -1,27 +1,32 @@
 import nodemailer from 'nodemailer';
 import type { Booking } from './db';
 
-// SMTP Configuration from Environment Variables
-const smtpHost = import.meta.env.SMTP_HOST || 'smtp.hostinger.com';
-const smtpPort = Number(import.meta.env.SMTP_PORT || '465');
-const smtpUser = import.meta.env.SMTP_USER || '';
-const smtpPass = import.meta.env.SMTP_PASS || '';
-const smtpFrom = import.meta.env.SMTP_FROM || 'Apex Snaps <info@apexsnaps.com>';
-const adminEmail = import.meta.env.ADMIN_EMAIL || smtpUser || 'info@apexsnaps.com';
+// Retrieve SMTP config dynamically at runtime, falling back to process.env for Node SSR
+function getSmtpConfig() {
+  const host = process.env.SMTP_HOST || import.meta.env.SMTP_HOST || 'smtp.hostinger.com';
+  const port = Number(process.env.SMTP_PORT || import.meta.env.SMTP_PORT || '465');
+  const user = process.env.SMTP_USER || import.meta.env.SMTP_USER || '';
+  const pass = process.env.SMTP_PASS || import.meta.env.SMTP_PASS || '';
+  const from = process.env.SMTP_FROM || import.meta.env.SMTP_FROM || 'Apex Snaps <info@apexsnaps.com>';
+  const admin = process.env.ADMIN_EMAIL || import.meta.env.ADMIN_EMAIL || user || 'info@apexsnaps.com';
 
-// Initialize transporter
+  return { host, port, user, pass, from, admin };
+}
+
+// Initialize transporter dynamically
 function getTransporter() {
-  if (!smtpUser || !smtpPass) {
+  const { host, port, user, pass } = getSmtpConfig();
+  if (!user || !pass) {
     console.warn("SMTP credentials missing. Emails will be logged to console instead.");
     return null;
   }
   return nodemailer.createTransport({
-    host: smtpHost,
-    port: smtpPort,
-    secure: smtpPort === 465, // True for 465, false for 587
+    host: host,
+    port: port,
+    secure: port === 465, // True for 465, false for 587
     auth: {
-      user: smtpUser,
-      pass: smtpPass
+      user: user,
+      pass: pass
     }
   });
 }
@@ -278,6 +283,7 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
 
 // Core send function
 export async function sendNotificationEmail(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert', booking: Booking): Promise<boolean> {
+  const { from: smtpFrom, admin: adminEmail } = getSmtpConfig();
   const transporter = getTransporter();
   const emailDetails = getEmailBody(type, booking);
 
