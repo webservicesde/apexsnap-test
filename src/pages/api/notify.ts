@@ -1,26 +1,33 @@
 import type { APIRoute } from 'astro';
-import { sendNotificationEmail } from '../../lib/email';
-import type { Booking } from '../../lib/db';
+import { sendNotificationEmail, sendLeadNotificationEmail } from '../../lib/email';
+import type { Booking, Lead } from '../../lib/db';
 
 export const prerender = false;
 
 export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
-    const { type, booking } = body as {
-      type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert';
-      booking: Booking;
+    const { type, booking, lead } = body as {
+      type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'lead_alert';
+      booking?: Booking;
+      lead?: Lead;
     };
 
-    if (!type || !booking) {
-      return new Response(JSON.stringify({ error: 'Missing type or booking payload.' }), {
+    if (!type || (!booking && !lead)) {
+      return new Response(JSON.stringify({ error: 'Missing type, booking, or lead payload.' }), {
         status: 400,
         headers: { 'Content-Type': 'application/json' }
       });
     }
 
-    console.log(`API Notification Request: Type=${type}, BookingID=${booking.id}`);
-    const success = await sendNotificationEmail(type, booking);
+    console.log(`API Notification Request: Type=${type}, ID=${booking?.id || lead?.id}`);
+    
+    let success = false;
+    if (type === 'lead_alert' && lead) {
+      success = await sendLeadNotificationEmail(lead);
+    } else if (booking) {
+      success = await sendNotificationEmail(type as any, booking);
+    }
 
     return new Response(JSON.stringify({ success }), {
       status: success ? 200 : 500,

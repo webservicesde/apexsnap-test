@@ -1,5 +1,5 @@
 import nodemailer from 'nodemailer';
-import type { Booking } from './db';
+import type { Booking, Lead } from './db';
 
 // Retrieve SMTP config dynamically at runtime, falling back to process.env for Node SSR
 function getSmtpConfig() {
@@ -252,3 +252,81 @@ HTML content logged to file/database simulation.
     return false;
   }
 }
+
+// Send lead notification alert to admin
+export async function sendLeadNotificationEmail(lead: Lead): Promise<boolean> {
+  const { from: smtpFrom, admin: adminEmail } = getSmtpConfig();
+  const transporter = getTransporter();
+
+  const summaryBox = `
+    <div style="background-color: #18181b; border: 1px solid #27272a; border-radius: 16px; padding: 24px; margin-bottom: 25px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="width: 100%; border-collapse: collapse;">
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Lead ID</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;">${lead.id}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Name</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;">${lead.name}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Email</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;"><a href="mailto:${lead.email}" style="color: #7c3aed; text-decoration: none;">${lead.email}</a></td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Phone</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;"><a href="tel:${lead.phone}" style="color: #f4f4f5; text-decoration: none;">${lead.phone}</a></td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Target Date</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;">${lead.eventDate || 'Not specified'}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Event Type</td>
+          <td align="right" style="padding: 10px 0; border-bottom: 1px solid #27272a; font-size: 13px; font-weight: 600; color: #f4f4f5;">${lead.eventType || 'General Enquiry'}</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 0; font-size: 11px; text-transform: uppercase; font-weight: 700; color: #71717a; letter-spacing: 0.5px;">Notes</td>
+          <td align="right" style="padding: 10px 0; font-size: 13px; color: #a1a1aa; max-width: 200px; word-wrap: break-word;">${lead.notes || 'None'}</td>
+        </tr>
+      </table>
+    </div>
+  `;
+
+  const html = getEmailTemplateWrapper(
+    'New Lead Capture Alert',
+    `<h2 style="color: #ffffff; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 20px;">System Alert: A New Inquiry has been Captured</h2>
+     <p style="margin-bottom: 20px;">A prospective client submitted a contact inquiry on the website. Below are their details:</p>
+     ${summaryBox}
+     <div style="text-align: center; margin: 30px 0;">
+       <a href="https://apexsnaps.com/admin" style="display: inline-block; background: #0052ff; color: #ffffff !important; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-align: center; box-shadow: 0 4px 15px rgba(0, 82, 255, 0.3);" target="_blank">Open Admin Console</a>
+     </div>`
+  );
+
+  if (!transporter) {
+    console.log(`[Email Simulation]
+=========================================
+TO: ${adminEmail}
+FROM: ${smtpFrom}
+SUBJECT: NEW LEAD CAPTURED: ${lead.name}
+=========================================
+HTML content logged to file/database simulation.
+=========================================`);
+    return true;
+  }
+
+  try {
+    const info = await transporter.sendMail({
+      from: smtpFrom,
+      to: adminEmail,
+      subject: `NEW LEAD CAPTURED: ${lead.name} | ${lead.eventType || 'General Inquiry'}`,
+      html: html
+    });
+    console.log(`Lead email sent successfully: ${info.messageId} (Lead ID: ${lead.id})`);
+    return true;
+  } catch (err) {
+    console.error(`Error sending lead alert email (Lead ID: ${lead.id}):`, err);
+    return false;
+  }
+}
+

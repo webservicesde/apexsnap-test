@@ -694,6 +694,33 @@ export const dbAPI = {
     }
   },
 
+  async triggerLeadNotification(lead: Lead): Promise<boolean> {
+    try {
+      if (typeof window !== 'undefined') {
+        const response = await fetch('/api/notify', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ type: 'lead_alert', lead })
+        });
+        if (!response.ok) {
+          const errData = await response.json().catch(() => ({}));
+          console.error(`Lead notification endpoint error: ${response.status}`, errData);
+          return false;
+        }
+        const data = await response.json();
+        return !!data.success;
+      } else {
+        console.log(`[Server Lead Email trigger skipped for lead ${lead.id}]`);
+        return true;
+      }
+    } catch (e) {
+      console.error('Failed to trigger lead email notification:', e);
+      return false;
+    }
+  },
+
   async updateBookingPrice(id: string, totalPrice: number): Promise<void> {
     if (isConfigValid && db) {
       const bDoc = await getDoc(doc(db, 'bookings', id));
@@ -776,6 +803,12 @@ export const dbAPI = {
       setStorageItem('apex_leads', leads);
     }
     await this.createNotification(`New lead captured: ${lead.name} (${lead.eventType || 'General Enquiry'})`);
+    
+    // Trigger email notification to admin asynchronously
+    this.triggerLeadNotification(newLead).catch(err => 
+      console.error('Failed to trigger lead alert email:', err)
+    );
+    
     return newLead;
   },
 
