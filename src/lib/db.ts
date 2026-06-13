@@ -54,6 +54,8 @@ export interface Booking {
   signedAt?: string;
   clientIp?: string;
   password?: string;
+  packagePrice?: number;
+  addonsPrice?: number;
 }
 
 export interface Lead {
@@ -531,14 +533,10 @@ export const dbAPI = {
       // Generate Invoice
       const invId = 'inv-' + Math.floor(1000 + Math.random() * 9000);
       
-      const settingsRef = doc(db, 'settings', 'config');
-      const settingsSnap = await getDoc(settingsRef);
-      const sData = settingsSnap.exists() ? (settingsSnap.data() as Settings) : defaultSettings;
-      const taxRate = sData.taxRate !== undefined ? sData.taxRate : 0.0;
-      
+      const taxRate = 0.0;
       const totalVal = booking.totalPrice;
-      const subtotal = totalVal / (1 + taxRate / 100);
-      const taxAmount = totalVal - subtotal;
+      const subtotal = totalVal;
+      const taxAmount = 0.0;
 
       const invoice: Invoice = {
         id: invId,
@@ -566,14 +564,11 @@ export const dbAPI = {
       newBooking.tax = taxAmount;
       newBooking.taxRate = taxRate;
     } else {
-      // Get settings for tax rate
-      const settings = getStorageItem<Settings>('apex_settings_v3', defaultSettings);
-      const taxRate = settings.taxRate !== undefined ? settings.taxRate : 0.0;
-      
+      const taxRate = 0.0;
       const totalVal = booking.totalPrice;
-      const subtotal = totalVal / (1 + taxRate / 100);
-      const taxAmount = totalVal - subtotal;
-
+      const subtotal = totalVal;
+      const taxAmount = 0.0;
+ 
       newBooking.subtotal = subtotal;
       newBooking.tax = taxAmount;
       newBooking.taxRate = taxRate;
@@ -769,6 +764,80 @@ export const dbAPI = {
         }
       }
     }
+  },
+
+  async updateBookingPricingDetails(
+    id: string, 
+    packagePrice: number, 
+    addonsPrice: number, 
+    taxRate: number
+  ): Promise<Booking | null> {
+    const subtotal = packagePrice + addonsPrice;
+    const taxAmount = (subtotal * taxRate) / 100;
+    const totalPrice = subtotal + taxAmount;
+
+    let updatedBooking: Booking | null = null;
+
+    if (isConfigValid && db) {
+      const bDoc = await getDoc(doc(db, 'bookings', id));
+      if (bDoc.exists()) {
+        const bk = bDoc.data() as Booking;
+        const updates = {
+          packagePrice,
+          addonsPrice,
+          subtotal,
+          taxRate,
+          tax: taxAmount,
+          totalPrice
+        };
+        await updateDoc(doc(db, 'bookings', id), updates);
+        updatedBooking = { ...bk, ...updates };
+
+        if (bk.invoiceId) {
+          await updateDoc(doc(db, 'invoices', bk.invoiceId), { 
+            amountDue: totalPrice,
+            subtotal,
+            taxAmount,
+            taxRate
+          });
+        }
+      }
+    } else {
+      const bookings = getStorageItem<Booking[]>('apex_bookings', initialBookings);
+      const idx = bookings.findIndex(b => b.id === id);
+      if (idx !== -1) {
+        bookings[idx].packagePrice = packagePrice;
+        bookings[idx].addonsPrice = addonsPrice;
+        bookings[idx].subtotal = subtotal;
+        bookings[idx].taxRate = taxRate;
+        bookings[idx].tax = taxAmount;
+        bookings[idx].totalPrice = totalPrice;
+        setStorageItem('apex_bookings', bookings);
+        updatedBooking = bookings[idx];
+
+        if (bookings[idx].invoiceId) {
+          const invoices = getStorageItem<Invoice[]>('apex_invoices', initialInvoices);
+          const invIdx = invoices.findIndex(i => i.id === bookings[idx].invoiceId);
+          if (invIdx !== -1) {
+            invoices[invIdx].amountDue = totalPrice;
+            invoices[invIdx].subtotal = subtotal;
+            invoices[invIdx].taxAmount = taxAmount;
+            invoices[invIdx].taxRate = taxRate;
+            setStorageItem('apex_invoices', invoices);
+          }
+        }
+      }
+    }
+
+    if (updatedBooking) {
+      // Send a revised confirmation email notification to the client
+      const templateType = updatedBooking.status === 'confirmed' ? 'confirmed' : 'registered';
+      this.triggerEmailNotification(templateType, updatedBooking).catch(err => 
+        console.error('Failed to send revised booking notification to client:', err)
+      );
+    }
+
+    return updatedBooking;
   },
 
   // --- LEADS ---

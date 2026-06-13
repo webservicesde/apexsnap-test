@@ -751,8 +751,8 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
         addOns: selectedAddons.map(a => ({ id: a.id, name: a.name, price: a.price })),
         totalPrice,
         subtotal,
-        tax: taxAmount,
-        taxRate,
+        tax: 0.0,
+        taxRate: 0.0,
         status: 'pending',
         createdAt: new Date().toISOString(),
         ...(appliedPromo?.code ? { promoCode: appliedPromo.code } : {}),
@@ -762,7 +762,9 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
         clientSignature: '',
         signedAt: formatSignedAtDate(new Date()),
         clientIp,
-        ...(isNewUser ? { password: tempPassword } : {})
+        ...(isNewUser ? { password: tempPassword } : {}),
+        packagePrice: basePrice + extraHoursPrice - discountVal,
+        addonsPrice: addonsPrice
       });
 
       if (appliedPromo) {

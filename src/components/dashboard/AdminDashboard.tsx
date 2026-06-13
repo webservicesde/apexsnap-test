@@ -431,6 +431,22 @@ export default function AdminDashboard() {
     loadDashboardData();
   };
 
+  const handleUpdatePricingDetails = async (bookingId: string) => {
+    const pkgEl = document.getElementById(`pkg-${bookingId}`) as HTMLInputElement;
+    const addonsEl = document.getElementById(`addons-${bookingId}`) as HTMLInputElement;
+    const taxEl = document.getElementById(`tax-${bookingId}`) as HTMLInputElement;
+
+    if (pkgEl && addonsEl && taxEl) {
+      const packagePrice = Number(pkgEl.value) || 0;
+      const addonsPrice = Number(addonsEl.value) || 0;
+      const taxRate = Number(taxEl.value) || 0;
+
+      await dbAPI.updateBookingPricingDetails(bookingId, packagePrice, addonsPrice, taxRate);
+      setToastMessage("💰 Pricing updated & revised confirmation sent to client!");
+      loadDashboardData();
+    }
+  };
+
   const handleViewInvoice = async (booking: Booking) => {
     try {
       const invoices = await dbAPI.getInvoices();
@@ -1299,17 +1315,43 @@ export default function AdminDashboard() {
                   </div>
 
                   <div className="flex flex-col md:items-end gap-2 ml-auto md:ml-0 shrink-0">
-                    <div className="flex flex-col md:items-end gap-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-zinc-500 font-bold text-xs">Price: $</span>
+                    <div className="flex flex-col gap-1.5 border border-zinc-150 rounded-xl p-3 bg-zinc-50/50">
+                      <span className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-1">Adjust Pricing Details</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-zinc-500 text-xs">Package: $</span>
                         <input 
+                          id={`pkg-${bk.id}`}
                           type="number" 
-                          defaultValue={bk.totalPrice}
-                          onBlur={(e) => handleUpdateBookingPrice(bk.id, Number(e.target.value))}
-                          className="w-24 bg-zinc-50 border border-zinc-200 text-zinc-900 rounded-lg px-2 py-1 focus:outline-none focus:border-primary text-sm font-bold"
+                          defaultValue={bk.packagePrice !== undefined ? bk.packagePrice : (bk.subtotal !== undefined ? bk.subtotal : bk.totalPrice)}
+                          onBlur={() => handleUpdatePricingDetails(bk.id)}
+                          className="w-20 bg-white border border-zinc-200 text-zinc-900 rounded-md px-1.5 py-0.5 text-xs font-semibold focus:outline-none focus:border-primary text-right"
                         />
                       </div>
-                      <span className="text-[9px] text-zinc-400 uppercase tracking-tight">Press blur to save</span>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-zinc-500 text-xs">Add-ons: $</span>
+                        <input 
+                          id={`addons-${bk.id}`}
+                          type="number" 
+                          defaultValue={bk.addonsPrice !== undefined ? bk.addonsPrice : 0}
+                          onBlur={() => handleUpdatePricingDetails(bk.id)}
+                          className="w-20 bg-white border border-zinc-200 text-zinc-900 rounded-md px-1.5 py-0.5 text-xs font-semibold focus:outline-none focus:border-primary text-right"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-zinc-500 text-xs">Tax Rate: %</span>
+                        <input 
+                          id={`tax-${bk.id}`}
+                          type="number" 
+                          defaultValue={bk.taxRate !== undefined ? bk.taxRate : 0}
+                          onBlur={() => handleUpdatePricingDetails(bk.id)}
+                          className="w-20 bg-white border border-zinc-200 text-zinc-900 rounded-md px-1.5 py-0.5 text-xs font-semibold focus:outline-none focus:border-primary text-right"
+                        />
+                      </div>
+                      <div className="border-t border-zinc-200 pt-1.5 flex items-center justify-between gap-2">
+                        <span className="text-zinc-800 font-bold text-xs">Total:</span>
+                        <span className="text-primary font-bold text-xs">${bk.totalPrice.toFixed(2)}</span>
+                      </div>
+                      <span className="text-[8px] text-zinc-400 uppercase tracking-tight mt-0.5">Saves & notifies on blur</span>
                     </div>
                     <div className="flex gap-2 items-center">
                       <button 
