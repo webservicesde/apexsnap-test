@@ -16,6 +16,7 @@ function getSmtpConfig() {
 // Initialize transporter dynamically
 function getTransporter() {
   const { host, port, user, pass } = getSmtpConfig();
+  console.log(`[SMTP Connection Debug] Initializing transporter: Host=${host}, Port=${port}, User=${user}, PassLength=${pass ? pass.length : 0}`);
   if (!user || !pass) {
     console.warn("SMTP credentials missing. Emails will be logged to console instead.");
     return null;
