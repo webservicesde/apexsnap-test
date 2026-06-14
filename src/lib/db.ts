@@ -660,7 +660,7 @@ export const dbAPI = {
   },
 
   async triggerEmailNotification(
-    type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert', 
+    type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'price_revised', 
     booking: Booking
   ): Promise<boolean> {
     try {
@@ -738,6 +738,17 @@ export const dbAPI = {
             taxAmount
           });
         }
+
+        const updatedBooking = { 
+          ...bk,
+          totalPrice,
+          subtotal,
+          tax: taxAmount
+        };
+
+        this.triggerEmailNotification('price_revised', updatedBooking).catch(err => 
+          console.error('Failed to send revised booking notification to client:', err)
+        );
       }
     } else {
       const bookings = getStorageItem<Booking[]>('apex_bookings', initialBookings);
@@ -762,6 +773,11 @@ export const dbAPI = {
             setStorageItem('apex_invoices', invoices);
           }
         }
+
+        const updatedBooking = bookings[idx];
+        this.triggerEmailNotification('price_revised', updatedBooking).catch(err => 
+          console.error('Failed to send revised booking notification to client:', err)
+        );
       }
     }
   },
@@ -830,9 +846,8 @@ export const dbAPI = {
     }
 
     if (updatedBooking) {
-      // Send a revised confirmation email notification to the client
-      const templateType = updatedBooking.status === 'confirmed' ? 'confirmed' : 'registered';
-      this.triggerEmailNotification(templateType, updatedBooking).catch(err => 
+      // Send a revised price email notification to the client
+      this.triggerEmailNotification('price_revised', updatedBooking).catch(err => 
         console.error('Failed to send revised booking notification to client:', err)
       );
     }

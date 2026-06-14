@@ -95,7 +95,7 @@ function getEmailTemplateWrapper(title: string, bodyContent: string) {
 }
 
 // Generate Email Body Templates
-function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert', booking: Booking) {
+function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'price_revised', booking: Booking) {
   const isCustomPackage = booking.packageName.toLowerCase().includes('custom') || booking.totalPrice === 0;
   
   const summaryBox = `
@@ -263,11 +263,27 @@ function getEmailBody(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_e
            </div>`
         )
       };
+
+    case 'price_revised':
+      return {
+        subject: `Revised Price Structure: Booking ID ${booking.id} | Apex Snaps`,
+        html: getEmailTemplateWrapper(
+          'Revised Price Structure',
+          `<h2 style="color: #0f172a; font-size: 20px; font-weight: 800; margin-top: 0; margin-bottom: 20px;">Your Booking Price Structure Has Been Revised</h2>
+           <p style="margin-bottom: 20px;">We wanted to inform you that your booking's price structure has been updated by the administrator. Below is the updated breakdown of your booking:</p>
+           ${summaryBox}
+           ${payButton}
+           ${credentialsBox}
+           <p style="margin-bottom: 20px;">You can view your current invoice, sign contracts, and manage event options by logging into your client portal.</p>
+           ${portalButton}
+           ${termsBlock}`
+        )
+      };
   }
 }
 
 // Core send function
-export async function sendNotificationEmail(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert', booking: Booking): Promise<boolean> {
+export async function sendNotificationEmail(type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'price_revised', booking: Booking): Promise<boolean> {
   const { from: smtpFrom, admin: adminEmail } = getSmtpConfig();
   const transporter = getTransporter();
   const emailDetails = getEmailBody(type, booking);

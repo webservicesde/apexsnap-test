@@ -8,7 +8,7 @@ export const POST: APIRoute = async ({ request }) => {
   try {
     const body = await request.json();
     const { type, booking, lead } = body as {
-      type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'lead_alert';
+      type: 'registered' | 'confirmed' | 'cancelled' | 'day_of_event' | 'admin_alert' | 'lead_alert' | 'price_revised';
       booking?: Booking;
       lead?: Lead;
     };
