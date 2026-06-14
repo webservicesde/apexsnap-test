@@ -899,17 +899,10 @@ export default function BookingWizard({ initialPackageId }: BookingWizardProps) 
             </div>
 
             {/* Contact */}
-            <div className="relative group py-2">
+            <div className="py-2">
               <a href="/contact" className="hover:text-slate-900 transition-colors duration-200 flex items-center gap-1 cursor-pointer">
                 <span>Contact</span>
-                <ChevronDown className="w-3 h-3 text-slate-400 transition-transform duration-300 group-hover:rotate-180" />
               </a>
-              <div className="absolute top-full left-1/2 -translate-x-1/2 mt-1 w-44 bg-white border border-slate-200/60 rounded-2xl p-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 shadow-lg flex flex-col gap-1 z-50 text-left normal-case">
-                <a href="/contact" className="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Inquiry Form</a>
-                <a href="/contact" className="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Live Chat</a>
-                <a href="/contact" className="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Call Helpline</a>
-                <a href="mailto:info@apexsnaps.com" className="px-3 py-1.5 rounded-lg hover:bg-slate-50 text-[11px] text-slate-500 hover:text-slate-900 transition-all font-bold">Email Helpline</a>
-              </div>
             </div>
           </div>
           {/* Socials & Contacts */}
